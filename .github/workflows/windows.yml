@@ -19,7 +19,10 @@ jobs:
           cache: npm
           cache-dependency-path: apps/desktop/package-lock.json
       - name: Install Rust components
-        run: rustup update stable --component rustfmt --component clippy
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          rustup default 1.100.1
       - name: Check Rust
         run: |
           cargo fmt --all -- --check
