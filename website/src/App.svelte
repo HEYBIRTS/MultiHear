@@ -166,16 +166,14 @@
           stars = value.stargazers_count;
       })
       .catch(() => {});
-    const stopMotion = scrollScenes((section, progress) => {
-      if (section.dataset.deck === "intro") {
-        if (progress === null) sceneManual = false;
-        else if (!sceneManual)
-          scene = Math.round(progress * (sceneNames.length - 1));
+    const stopMotion = scrollScenes((section, beat) => {
+      if (section.dataset.timeline === "intro") {
+        if (beat === null) sceneManual = false;
+        else if (!sceneManual) scene = beat;
       }
-      if (section.dataset.deck === "setup") {
-        if (progress === null) installerManual = false;
-        else if (!installerManual)
-          installer = Math.round(progress * (setupShots[lang].length - 1));
+      if (section.dataset.timeline === "setup") {
+        if (beat === null) installerManual = false;
+        else if (!installerManual) installer = beat;
       }
     });
     return () => {
@@ -272,7 +270,7 @@
     </div>
   </header>
   <main id="content" tabindex="-1">
-    <section id="overview" class="hero" data-scene data-pin>
+    <section id="overview" class="hero" data-scene data-timeline="hero">
       <div class="hero-sticky">
         <div class="hero-aura" aria-hidden="true"></div>
         <div class="hero-copy wrap">
@@ -324,7 +322,12 @@
       </div>
     </section>
 
-    <section id="features" class="demo section" data-scene data-pin>
+    <section
+      id="features"
+      class="demo section"
+      data-scene
+      data-timeline="audio"
+    >
       <div class="wrap demo-inner">
         <p class="kicker"><span></span>{t.demoLabel}</p>
         <div class="chapter-heading">
@@ -388,7 +391,7 @@
       </div>
     </section>
 
-    <div class="interface-track cinematic" data-scene data-pin>
+    <div class="interface-track cinematic" data-scene data-timeline="app">
       <div class="interface-stage">
         <div class="wrap interface-header">
           <p class="kicker"><span></span>{t.previewLabel}</p>
@@ -486,7 +489,7 @@
       </div>
     </section>
 
-    <section class="onboarding section" data-scene data-pin data-deck="intro">
+    <section class="onboarding section" data-scene data-timeline="intro">
       <div class="wrap gallery-inner">
         <p class="kicker"><span></span>{t.introLabel}</p>
         <div class="chapter-heading">
@@ -505,14 +508,13 @@
           </div>
           <figure
             class={"scene-shot scene-" + scene}
-            style:--manual={sceneManual ? scene : undefined}
+            class:manual={sceneManual}
           >
             <div class="gallery-images">
               {#each sceneNames as name, i}
                 <img
                   src={media(`intro-${lang}-${i + 1}-${name}.webp`)}
                   class:chosen={scene === i}
-                  style:--step={i}
                   alt={t.scenes[i]}
                   aria-hidden={scene !== i}
                   width="800"
@@ -565,7 +567,7 @@
       </div>
     </section>
 
-    <section class="installer section" data-scene data-pin data-deck="setup">
+    <section class="installer section" data-scene data-timeline="setup">
       <div class="wrap gallery-inner">
         <p class="kicker"><span></span>{t.setupLabel}</p>
         <div class="chapter-heading">
@@ -585,16 +587,12 @@
             <p>{t.setupDetails[installer]}</p>
             <a class="text-link" href={media("setup-motion.mp4")}>{t.film} ↗</a>
           </div>
-          <figure
-            class="installer-shot"
-            style:--manual={installerManual ? installer : undefined}
-          >
+          <figure class="installer-shot" class:manual={installerManual}>
             <div class="gallery-images">
               {#each setupShots[lang] as shot, i}
                 <img
                   src={media("setup-" + shot + ".webp")}
                   class:chosen={installer === i}
-                  style:--step={i}
                   alt={t.setupTabs[i] + " • MultiHear Setup"}
                   aria-hidden={installer !== i}
                   width="740"

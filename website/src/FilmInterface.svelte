@@ -9,7 +9,7 @@
 <div class="interface-board scrub" aria-hidden="true">
   <div class="film-window scrub">
     <img
-      class="ui-context"
+      data-face="overview"
       src={shot("dark", "overview")}
       alt=""
       width="1000"
@@ -18,7 +18,7 @@
       decoding="async"
     />
     <img
-      class="ui-trust scrub"
+      data-face="trust"
       src={shot("dark", "trust")}
       alt=""
       width="1000"
@@ -27,7 +27,7 @@
       decoding="async"
     />
     <img
-      class="ui-tray scrub"
+      data-face="tray"
       src={shot("dark", "tray")}
       alt=""
       width="1000"
@@ -36,7 +36,7 @@
       decoding="async"
     />
     <img
-      class="ui-about scrub"
+      data-face="about"
       src={shot("dark", "about")}
       alt=""
       width="1000"
@@ -45,7 +45,7 @@
       decoding="async"
     />
     <img
-      class="ui-light scrub"
+      data-face="light"
       src={shot("light", "overview")}
       alt=""
       width="1000"
