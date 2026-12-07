@@ -42,6 +42,18 @@
     dark: screenshot(`${lang}-dark-overview`, screenshotSizes.hero),
     light: screenshot(`${lang}-light-overview`, screenshotSizes.hero),
   });
+  const panels = ["overview", "trust", "tray", "about"];
+  let productPreview: HTMLElement;
+  let productReady = $state(false);
+  const productSource = $derived(
+    screenshot(
+      `${lang}-${appearance}-${panels[page]}`,
+      screenshotSizes.product,
+    ),
+  );
+  const productFallback = $derived(
+    screenshot(`${lang}-dark-overview`, screenshotSizes.product),
+  );
   let zoom = $state(false);
   let scene = $state(0);
   let installer = $state(0);
@@ -108,7 +120,6 @@
     "privacy",
     "ready",
   ];
-  const panels = ["overview", "trust", "tray", "about"];
   const setupShots = {
     en: ["english-welcome", "english-maintenance", "english-complete-removal"],
     tr: [
@@ -178,9 +189,20 @@
         else if (!installerManual) installer = beat;
       }
     });
+    // Wait for the pinned layout before offering this offscreen image to the browser.
+    const productObserver = new IntersectionObserver(
+      ([entry], observer) => {
+        if (!entry.isIntersecting) return;
+        productReady = true;
+        observer.disconnect();
+      },
+      { rootMargin: "800px 0px" },
+    );
+    productObserver.observe(productPreview);
     return () => {
       request.abort();
       stopMotion();
+      productObserver.disconnect();
     };
   });
 </script>
@@ -439,19 +461,17 @@
               >{/each}
           </div>
         </div>
-        <figure class="product-shot" class:zoom>
+        <figure class="product-shot" class:zoom bind:this={productPreview}>
           {#key page + appearance}
             <img
-              {...screenshot(
-                `${lang}-${appearance}-${panels[page]}`,
-                screenshotSizes.product,
-              )}
+              {...productReady ? productSource : {}}
               alt={t.screenshot + ": " + t.panels[page]}
               width="1000"
               height="652"
               loading="lazy"
             />
           {/key}
+          {@html `<noscript><img alt="MultiHear" width="1000" height="652" loading="lazy" src="${productFallback.src}" srcset="${productFallback.srcset}" sizes="${productFallback.sizes}"></noscript>`}
           <button
             class="shot-zoom"
             aria-pressed={zoom}

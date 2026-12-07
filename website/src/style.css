@@ -605,6 +605,14 @@ h2 {
   transform-origin: 29% 18%;
   transition: scale 430ms var(--ease);
 }
+.product-shot > img:not([src]) {
+  aspect-ratio: 1000 / 652;
+  visibility: hidden;
+}
+.product-shot noscript img {
+  position: absolute;
+  inset: 0;
+}
 .shot-zoom,
 .scene-nav button {
   height: 40px;
