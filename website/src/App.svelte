@@ -4,6 +4,7 @@
   import { scrollScenes } from "./motion";
   import releaseSnapshot from "./release.json";
   import FilmDevices from "./FilmDevices.svelte";
+  import { screenshot, screenshotSizes } from "./screenshots";
   import FilmInterface from "./FilmInterface.svelte";
   let { lang }: { lang: Language } = $props();
   const base = import.meta.env.BASE_URL;
@@ -109,7 +110,6 @@
       "turkish-complete-removal",
     ],
   };
-  const setupHeights = { en: [409, 447, 481], tr: [409, 447, 498] };
 
   function pickLanguage(value: Language) {
     try {
@@ -295,7 +295,10 @@
           <div class="arc arc-two"></div>
           <div class="hero-display">
             <img
-              src={media(lang + "-" + siteTheme + "-overview.webp")}
+              {...screenshot(
+                `${lang}-${siteTheme}-overview`,
+                screenshotSizes.hero,
+              )}
               alt=""
               width="1000"
               height="652"
@@ -404,7 +407,7 @@
               {line}
             </p>{/each}
         </div>
-        <FilmInterface {lang} {media} />
+        <FilmInterface {lang} />
         <p class="interface-credit scrub">{cinema.cutouts}</p>
       </div>
     </div>
@@ -438,7 +441,10 @@
         <figure class="product-shot" class:zoom>
           {#key page + appearance}
             <img
-              src={media(`${lang}-${appearance}-${panels[page]}.webp`)}
+              {...screenshot(
+                `${lang}-${appearance}-${panels[page]}`,
+                screenshotSizes.product,
+              )}
               alt={t.screenshot + ": " + t.panels[page]}
               width="1000"
               height="652"
@@ -513,7 +519,10 @@
             <div class="gallery-images">
               {#each sceneNames as name, i}
                 <img
-                  src={media(`intro-${lang}-${i + 1}-${name}.webp`)}
+                  {...screenshot(
+                    `intro-${lang}-${i + 1}-${name}`,
+                    screenshotSizes.intro,
+                  )}
                   class:chosen={scene === i}
                   alt={t.scenes[i]}
                   aria-hidden={scene !== i}
@@ -591,12 +600,12 @@
             <div class="gallery-images">
               {#each setupShots[lang] as shot, i}
                 <img
-                  src={media("setup-" + shot + ".webp")}
+                  {...screenshot("setup-" + shot, screenshotSizes.setup)}
                   class:chosen={installer === i}
                   alt={t.setupTabs[i] + " • MultiHear Setup"}
                   aria-hidden={installer !== i}
                   width="740"
-                  height={setupHeights[lang][i]}
+                  height={[415, 454, 492][i]}
                   loading="lazy"
                   decoding="async"
                 />
