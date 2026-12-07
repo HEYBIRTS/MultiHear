@@ -1,6 +1,7 @@
 import { hydrate, mount } from "svelte";
 import App from "./App.svelte";
 import "./style.css";
+import "./cinema.css";
 import "@fontsource-variable/inter/wght.css";
 const target = document.getElementById("app")!;
 const lang = /\/tr\/?$/.test(location.pathname) ? "tr" : "en";

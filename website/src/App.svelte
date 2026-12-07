@@ -3,6 +3,8 @@
   import { copy, type Language } from "./copy";
   import { scrollScenes } from "./motion";
   import releaseSnapshot from "./release.json";
+  import FilmDevices from "./FilmDevices.svelte";
+  import FilmInterface from "./FilmInterface.svelte";
   let { lang }: { lang: Language } = $props();
   const base = import.meta.env.BASE_URL;
   const media = (name: string) => base + "media/" + name;
@@ -35,6 +37,57 @@
   let zoom = $state(false);
   let scene = $state(0);
   let installer = $state(0);
+  let sceneManual = $state(false);
+  let installerManual = $state(false);
+  const cinema = $derived(
+    lang === "tr"
+      ? {
+          hero: [
+            "Cihazlar yakınlaşır.",
+            "Bluetooth ile bağlanır.",
+            "Sesler aynı çıkışta buluşur.",
+            "Tek kulaklıkta buluşur.",
+          ],
+          app: [
+            "MultiHear’a yakından bakın.",
+            "Arayüzün katmanları.",
+            "Güvenilen cihazlar.",
+            "Tepsi ayarları.",
+            "Hakkında ve güncellemeler.",
+            "Aydınlık görünüm.",
+          ],
+          inspect: "Ekran görüntülerini incele",
+          cutouts: "Gerçek uygulama görüntülerinden ayrılan katmanlar",
+          audio: "Telefon ve bilgisayar sesi aynı Windows çıkışına ulaşır.",
+        }
+      : {
+          hero: [
+            "Bring your devices closer.",
+            "Connect over Bluetooth.",
+            "Listen through one output.",
+            "It all comes together.",
+          ],
+          app: [
+            "A closer look at MultiHear.",
+            "The interface, in layers.",
+            "Trusted devices.",
+            "Tray settings.",
+            "About and updates.",
+            "Into the light.",
+          ],
+          inspect: "Browse screenshots",
+          cutouts: "Layers cut from real application screenshots",
+          audio: "Phone and PC audio reach the same Windows output.",
+        },
+  );
+  function browseScene(index: number) {
+    sceneManual = true;
+    scene = index;
+  }
+  function browseInstaller(index: number) {
+    installerManual = true;
+    installer = index;
+  }
   let selected = $state([true, true, true]);
   let stars = $state<number | null>(null);
   const sceneNames = [
@@ -113,7 +166,18 @@
           stars = value.stargazers_count;
       })
       .catch(() => {});
-    const stopMotion = scrollScenes();
+    const stopMotion = scrollScenes((section, progress) => {
+      if (section.dataset.deck === "intro") {
+        if (progress === null) sceneManual = false;
+        else if (!sceneManual)
+          scene = Math.round(progress * (sceneNames.length - 1));
+      }
+      if (section.dataset.deck === "setup") {
+        if (progress === null) installerManual = false;
+        else if (!installerManual)
+          installer = Math.round(progress * (setupShots[lang].length - 1));
+      }
+    });
     return () => {
       request.abort();
       stopMotion();
@@ -208,7 +272,7 @@
     </div>
   </header>
   <main id="content" tabindex="-1">
-    <section id="overview" class="hero" data-scene>
+    <section id="overview" class="hero" data-scene data-pin>
       <div class="hero-sticky">
         <div class="hero-aura" aria-hidden="true"></div>
         <div class="hero-copy wrap">
@@ -244,14 +308,24 @@
           <div class="float headphone">{@render icon("headset")}</div>
           <div class="float waves">{@render icon("wave")}</div>
         </div>
+        <div class="hero-film cinematic scrub" aria-hidden="true">
+          <FilmDevices />
+          <div class="hero-film-lines">
+            {#each cinema.hero as line, i}<p
+                class={"hero-line scrub line-" + i}
+              >
+                {line}
+              </p>{/each}
+          </div>
+        </div>
         <a class="scroll-cue" href="#features"
           ><span aria-hidden="true">↓</span>{t.discover}</a
         >
       </div>
     </section>
 
-    <section id="features" class="demo section" data-scene>
-      <div class="wrap">
+    <section id="features" class="demo section" data-scene data-pin>
+      <div class="wrap demo-inner">
         <p class="kicker"><span></span>{t.demoLabel}</p>
         <div class="chapter-heading">
           <h2>{t.demoTitle}</h2>
@@ -279,8 +353,14 @@
                   {d}
                   pathLength="100"
                   style:--shift={i * 19 + "px"}
+                /><path
+                  class="signal-energy scrub"
+                  class:muted={!selected[i]}
+                  {d}
+                  pathLength="100"
                 />
               {/each}
+              <circle class="junction-ring scrub" cx="505" cy="170" r="16" />
               <circle class="junction" cx="505" cy="170" r="6" />
             </svg>
             <div class="signal-sources">
@@ -304,10 +384,28 @@
             </div>
           </div>
         </div>
+        <p class="demo-outro scrub" aria-hidden="true">{cinema.audio}</p>
       </div>
     </section>
 
-    <section class="product section" data-scene>
+    <div class="interface-track cinematic" data-scene data-pin>
+      <div class="interface-stage">
+        <div class="wrap interface-header">
+          <p class="kicker"><span></span>{t.previewLabel}</p>
+          <a class="text-link" href="#app-details">{cinema.inspect} ↓</a>
+        </div>
+        <div class="interface-titles" aria-hidden="true">
+          {#each cinema.app as line, i}<p
+              class={"interface-title scrub title-" + i}
+            >
+              {line}
+            </p>{/each}
+        </div>
+        <FilmInterface {lang} {media} />
+        <p class="interface-credit scrub">{cinema.cutouts}</p>
+      </div>
+    </div>
+    <section id="app-details" class="product section" data-scene>
       <div class="wrap">
         <p class="kicker"><span></span>{t.previewLabel}</p>
         <div class="chapter-heading">
@@ -388,8 +486,8 @@
       </div>
     </section>
 
-    <section class="onboarding section">
-      <div class="wrap">
+    <section class="onboarding section" data-scene data-pin data-deck="intro">
+      <div class="wrap gallery-inner">
         <p class="kicker"><span></span>{t.introLabel}</p>
         <div class="chapter-heading">
           <h2>{t.introTitle}</h2>
@@ -400,34 +498,41 @@
             {#each t.scenes as label, i}<button
                 aria-pressed={scene === i}
                 onclick={() => {
-                  scene = i;
+                  browseScene(i);
                 }}
                 ><small>{String(i + 1).padStart(2, "0")}</small>{label}</button
               >{/each}
           </div>
-          <figure class={"scene-shot scene-" + scene}>
-            {#key scene}
-              <img
-                src={media(
-                  `intro-${lang}-${scene + 1}-${sceneNames[scene]}.webp`,
-                )}
-                alt={t.scenes[scene]}
-                width="800"
-                height={lang === "tr" ? 675 : 521}
-                loading="lazy"
-              />
-            {/key}
+          <figure
+            class={"scene-shot scene-" + scene}
+            style:--manual={sceneManual ? scene : undefined}
+          >
+            <div class="gallery-images">
+              {#each sceneNames as name, i}
+                <img
+                  src={media(`intro-${lang}-${i + 1}-${name}.webp`)}
+                  class:chosen={scene === i}
+                  style:--step={i}
+                  alt={t.scenes[i]}
+                  aria-hidden={scene !== i}
+                  width="800"
+                  height={lang === "tr" ? 675 : 521}
+                  loading="lazy"
+                  decoding="async"
+                />
+              {/each}
+            </div>
             <figcaption>
               <span>{t.scenes[scene]}</span><span class="scene-nav"
                 ><button
                   aria-label={t.previous}
                   onclick={() => {
-                    scene = (scene + 7) % 8;
+                    browseScene((scene + 7) % 8);
                   }}>←</button
                 ><button
                   aria-label={t.next}
                   onclick={() => {
-                    scene = (scene + 1) % 8;
+                    browseScene((scene + 1) % 8);
                   }}>→</button
                 ></span
               >
@@ -460,8 +565,8 @@
       </div>
     </section>
 
-    <section class="installer section" data-scene>
-      <div class="wrap">
+    <section class="installer section" data-scene data-pin data-deck="setup">
+      <div class="wrap gallery-inner">
         <p class="kicker"><span></span>{t.setupLabel}</p>
         <div class="chapter-heading">
           <h2>{t.setupTitle}</h2>
@@ -473,21 +578,32 @@
               {#each t.setupTabs as label, i}<button
                   aria-pressed={installer === i}
                   onclick={() => {
-                    installer = i;
+                    browseInstaller(i);
                   }}><small>0{i + 1}</small>{label}</button
                 >{/each}
             </div>
-            <p aria-live="polite">{t.setupDetails[installer]}</p>
+            <p>{t.setupDetails[installer]}</p>
             <a class="text-link" href={media("setup-motion.mp4")}>{t.film} ↗</a>
           </div>
-          <figure class="installer-shot">
-            {#key installer}<img
-                src={media("setup-" + setupShots[lang][installer] + ".webp")}
-                alt={t.setupTabs[installer] + " • MultiHear Setup"}
-                width="740"
-                height={setupHeights[lang][installer]}
-                loading="lazy"
-              />{/key}
+          <figure
+            class="installer-shot"
+            style:--manual={installerManual ? installer : undefined}
+          >
+            <div class="gallery-images">
+              {#each setupShots[lang] as shot, i}
+                <img
+                  src={media("setup-" + shot + ".webp")}
+                  class:chosen={installer === i}
+                  style:--step={i}
+                  alt={t.setupTabs[i] + " • MultiHear Setup"}
+                  aria-hidden={installer !== i}
+                  width="740"
+                  height={setupHeights[lang][i]}
+                  loading="lazy"
+                  decoding="async"
+                />
+              {/each}
+            </div>
           </figure>
         </div>
       </div>
