@@ -1338,3 +1338,47 @@ footer .wordmark {
     transform: none !important;
   }
 }
+
+.support-section {
+  background: var(--quiet);
+}
+.support-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: center;
+  gap: 64px;
+}
+.coffee-art {
+  width: 220px;
+  color: var(--accent);
+}
+.support-layout .lead {
+  max-width: 650px;
+}
+.coffee-steam {
+  animation: coffee-rise 5s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.brewing .coffee-steam {
+  animation-play-state: running;
+}
+@keyframes coffee-rise {
+  50% {
+    transform: translateY(-7px);
+    opacity: 0.3;
+  }
+}
+@media (max-width: 760px) {
+  .support-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .coffee-art {
+    width: 150px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coffee-steam {
+    animation: none;
+  }
+}

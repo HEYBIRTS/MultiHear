@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="220" viewBox="0 0 1160 220" role="img" aria-label="Telefon A ve Telefon B, Bluetooth medya sesini Windows üzerindeki MultiHear’a iletir. Bilgisayar sesi aynı kulaklıkta birleşir.">
+<defs><linearGradient id="g"><stop stop-color="#222d48"/><stop offset="1" stop-color="#111725"/></linearGradient></defs>
+<rect width="1160" height="220" rx="24" fill="#10131c"/>
+<g fill="url(#g)" stroke="#7a9bd6"><rect x="40" y="26" width="190" height="70" rx="18"/><rect x="40" y="124" width="190" height="70" rx="18"/><rect x="440" y="55" width="270" height="110" rx="22"/><rect x="920" y="55" width="200" height="110" rx="22"/></g>
+<g fill="none" stroke="#a4c3ff" stroke-width="2"><path d="M230 61C340 61 330 110 440 110M230 159C340 159 330 110 440 110M710 110H920"/><path d="m908 102 12 8-12 8"/></g>
+<g fill="#eef3ff" font-family="system-ui,sans-serif" font-size="21" text-anchor="middle"><text x="135" y="69">Telefon A</text><text x="135" y="167">Telefon B</text><text x="575" y="104">MultiHear · Windows</text><text x="1020" y="118">Kulaklık</text></g>
+<g fill="#a6b5d0" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle"><text x="575" y="134">Bluetooth + bilgisayar sesi</text><text x="330" y="37">Bluetooth medya</text></g></svg>

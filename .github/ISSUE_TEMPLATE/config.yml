@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions / Sorular
+    url: https://github.com/HEYBIRTS/MultiHear/discussions
+    about: Discuss usage and ideas in English or Turkish.
+  - name: Compatibility / Uyumluluk
+    url: https://github.com/HEYBIRTS/MultiHear/blob/main/docs/FAQ.md
+    about: Read verified configurations and current limitations.
+  - name: Security / Güvenlik
+    url: https://github.com/HEYBIRTS/MultiHear/security/advisories/new
+    about: Report vulnerabilities privately / Güvenlik açıklarını özel olarak bildirin.

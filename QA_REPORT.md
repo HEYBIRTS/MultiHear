@@ -35,3 +35,10 @@ The clean publication source was checked separately and used for rebuilding the 
 ## Open validation
 
 A Windows image without Evergreen WebView2, additional adapters and outputs, actual sign-in, hands-free calling, and a real signed GitHub upgrade remain unverified. The Windows executables do not carry Authenticode signatures. The NSIS updater installer and channel metadata carry Tauri signatures. See the [redistribution review](docs/redistribution.md) for the adopted loader permission and its scope.
+
+
+## Website support and presentation — 8 December 2026
+
+GitHub's Markdown API rendered both README files. Local image paths resolve. Edge checked English desktop dark and Turkish mobile light layouts. Axe WCAG A/AA checks reported zero violations in both sampled views. Reduced motion disables coffee animation. Offscreen and hidden-document handling suspends its decorative motion. The existing theme harness passed all 16 cold/warm preference cases, including one correctly themed hero request before hydration. Website formatting, Svelte checks and production prerendering passed. Buy Me a Coffee returned HTTP 200. Screenshot device names are examples. The support link uses ordinary navigation.
+
+Social preview configuration is still manual. The existing original English and Turkish cards are retained.

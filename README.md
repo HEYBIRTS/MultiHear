@@ -1,3 +1,5 @@
+<p align="center"><a href="https://heybirts.github.io/MultiHear/"><img src="website/public/media/multihear-social.png" width="1280" alt="MultiHear — Multiple devices. One headset."></a></p>
+
 <p align="center"><img src="apps/desktop/public/multihear.svg" width="80" height="80" alt="MultiHear"></p>
 
 <h1 align="center">MultiHear</h1>
@@ -9,20 +11,31 @@
   <a href="README.tr.md">Türkçe</a>
 </p>
 
+<p align="center"><a href="https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/MultiHear.Setup.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows-Windows%20x64-40569a?style=for-the-badge" alt="Download for Windows"></a> <a href="https://heybirts.github.io/MultiHear/"><img src="https://img.shields.io/badge/Official%20website-MultiHear-40569a?style=for-the-badge" alt="Official website"></a></p>
+
 <p align="center">
-  <a href="https://github.com/HEYBIRTS/MultiHear/releases"><img src="https://img.shields.io/github/v/release/HEYBIRTS/MultiHear?include_prereleases&filter=v%2A&sort=semver" alt="Published version"></a>
+  <a href="https://github.com/HEYBIRTS/MultiHear/releases"><img src="https://img.shields.io/github/v/release/HEYBIRTS/MultiHear?include_prereleases&filter=v%2A&sort=semver&color=40569a&labelColor=242936" alt="Published version"></a>
   <a href="https://github.com/HEYBIRTS/MultiHear/actions/workflows/windows.yml"><img src="https://github.com/HEYBIRTS/MultiHear/actions/workflows/windows.yml/badge.svg?branch=main&event=push" alt="Windows CI"></a>
-  <a href="docs/FAQ.md#compatibility"><img src="https://img.shields.io/badge/Windows-x64-40569a" alt="Windows x64"></a>
+  <a href="docs/FAQ.md#compatibility"><img src="https://img.shields.io/badge/Windows-x64-40569a?labelColor=242936" alt="Windows x64"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FHEYBIRTS%2FMultiHear%2Fmain%2Fapps%2Fdesktop%2Fpackage.json&query=%24.license&label=license" alt="GPL-3.0-only"></a>
 </p>
 
 <p align="center">
-  <a href="https://buymeacoffee.com/heybirts"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=000000" alt="Buy me a coffee"></a>
+  <a href="https://buymeacoffee.com/heybirts"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-40569a?style=for-the-badge&logo=buymeacoffee&logoColor=ffffff" alt="Buy me a coffee"></a>
 </p>
+
+<p align="center">
+  <a href="https://github.com/HEYBIRTS/MultiHear/releases"><img src="https://img.shields.io/github/downloads/HEYBIRTS/MultiHear/total?style=flat&color=40569a&labelColor=242936" alt="Downloads"></a>
+  <a href="https://github.com/HEYBIRTS/MultiHear/stargazers"><img src="https://img.shields.io/github/stars/HEYBIRTS/MultiHear?style=flat&color=40569a&labelColor=242936" alt="Stars"></a>
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-native?style=flat&color=40569a&labelColor=242936" alt="Rust"></a>
+  <a href="https://v2.tauri.app/"><img src="https://img.shields.io/badge/Tauri-2?style=flat&color=40569a&labelColor=242936" alt="Tauri"></a>
+</p>
+
+The downloads badge sums downloads of every attached asset across all GitHub releases. It counts asset downloads, including source archives and updater metadata.
 
 MultiHear receives Bluetooth media from your paired phones so you can listen to it alongside PC audio through the Windows output you already use.
 
-![MultiHear’s Windows overview with two connected sample phones and a wired playback output](website/public/media/en-dark-overview.webp)
+![MultiHear’s Windows overview with two connected sample phones and a wired playback output](website/public/media/en-dark-overview-2160.webp)
 
 ## Get started
 
@@ -34,13 +47,25 @@ MultiHear receives Bluetooth media from your paired phones so you can listen to 
 
 ## What you can do
 
+Keep game audio on your PC while music plays from your phone. Hear both through one headset, connect two compatible phones to the same output, and keep listening with MultiHear in the system tray.
+
+![MultiHear Bluetooth audio flow](docs/media/audio-flow.svg)
+
 - Connect supported paired phones, mark trusted sources, and allow them to reconnect automatically.
 - Close the window to keep listening from the Windows system tray. The default close releases WebView2. Choose **Quit MultiHear** from the tray to stop the receiver.
 - Explore eight onboarding scenes, light and dark themes, and graphics options. The custom setup supports repair, reinstall, and standard or complete removal.
 
 | First launch | Windows Setup |
 | --- | --- |
-| ![English welcome scene](website/public/media/intro-en-1-welcome.webp) | ![MultiHear custom setup maintenance](website/public/media/setup-english-maintenance.webp) |
+| ![English welcome scene](website/public/media/intro-en-1-welcome-1920.webp) | ![MultiHear custom setup maintenance](website/public/media/setup-english-maintenance-1480.webp) |
+
+## Liquid Glass · Light and dark
+
+| Dark | Light |
+| --- | --- |
+| ![MultiHear dark](website/public/media/en-dark-overview-2160.webp) | ![MultiHear light](website/public/media/en-light-overview-2160.webp) |
+
+[Setup animation](website/public/media/setup-motion.mp4) · [Explore all eight onboarding scenes](https://heybirts.github.io/MultiHear/#app-details)
 
 ## Compatibility and help
 

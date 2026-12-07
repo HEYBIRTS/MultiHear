@@ -43,6 +43,8 @@
     light: screenshot(`${lang}-light-overview`, screenshotSizes.hero),
   });
   const panels = ["overview", "trust", "tray", "about"];
+  let coffeeArt: SVGSVGElement;
+  let supportVisible = $state(false);
   let productPreview: HTMLElement;
   let productReady = $state(false);
   const productSource = $derived(
@@ -166,6 +168,17 @@
     );
   }
   onMount(() => {
+    const coffeeObserver = new IntersectionObserver(([entry]) => {
+      supportVisible = entry.isIntersecting && !document.hidden;
+    });
+    coffeeObserver.observe(coffeeArt);
+    const suspendCoffee = () => {
+      supportVisible =
+        !document.hidden &&
+        coffeeArt.getBoundingClientRect().top < innerHeight &&
+        coffeeArt.getBoundingClientRect().bottom > 0;
+    };
+    document.addEventListener("visibilitychange", suspendCoffee);
     const request = new AbortController();
     void fetch("https://api.github.com/repos/HEYBIRTS/MultiHear", {
       signal: request.signal,
@@ -200,6 +213,8 @@
     );
     productObserver.observe(productPreview);
     return () => {
+      coffeeObserver.disconnect();
+      document.removeEventListener("visibilitychange", suspendCoffee);
       request.abort();
       stopMotion();
       productObserver.disconnect();
@@ -716,6 +731,60 @@
         </div>
       </div>
     </section>
+    <section class="support-section section">
+      <div class="wrap support-layout">
+        <svg
+          class="coffee-art"
+          class:brewing={supportVisible}
+          bind:this={coffeeArt}
+          viewBox="0 0 220 180"
+          fill="none"
+          aria-hidden="true"
+        >
+          <ellipse
+            cx="102"
+            cy="151"
+            rx="76"
+            ry="9"
+            fill="currentColor"
+            opacity=".07"
+          />
+          <path
+            d="M48 68h106v40a43 43 0 0 1-43 43H91a43 43 0 0 1-43-43Z"
+            fill="currentColor"
+            opacity=".1"
+          />
+          <path
+            d="M48 68h106v40a43 43 0 0 1-43 43H91a43 43 0 0 1-43-43ZM154 77h13a22 22 0 0 1 0 44h-16M35 151h136"
+            stroke="currentColor"
+            stroke-width="2.5"
+          />
+          <g
+            class="coffee-steam"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            opacity=".55"
+            ><path
+              d="M80 48c-15-17 14-22 0-39M105 48c-15-17 14-22 0-39M130 48c-15-17 14-22 0-39"
+            /></g
+          >
+        </svg>
+        <div>
+          <h2>
+            {lang === "tr" ? "MultiHear’a destek ol" : "Support MultiHear"}
+          </h2>
+          <p class="lead">
+            {lang === "tr"
+              ? "MultiHear ücretsiz ve açık kaynaklıdır. Projenin geliştirilmesine ve bakımına bir kahveyle destek olabilirsiniz. Destek tamamen gönüllüdür; tüm özellikler herkesin kullanımına açıktır."
+              : "MultiHear is free and open source. A coffee helps support its development and maintenance. Contributions are entirely optional, and every feature remains available to everyone."}
+          </p>
+          <a class="pill subtle" href="https://buymeacoffee.com/heybirts"
+            >{lang === "tr" ? "Bana bir kahve ısmarla" : "Buy me a coffee"} ↗</a
+          >
+        </div>
+      </div>
+    </section>
   </main>
   <footer>
     <div class="wrap footer-inner">
@@ -730,7 +799,9 @@
       <div>
         {#each ["", "/releases", "/issues", "/discussions"] as path, i}<a
             href={repo + path}>{t.footer[i]}</a
-          >{/each}{#if stars !== null}<a
+          >{/each}<a href="https://buymeacoffee.com/heybirts"
+          >{lang === "tr" ? "Destek ol" : "Support"}</a
+        >{#if stars !== null}<a
             class="stars"
             href={repo + "/stargazers"}
             aria-label={t.stars + ": " + stars}

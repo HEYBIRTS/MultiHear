@@ -1,3 +1,5 @@
+<p align="center"><a href="https://heybirts.github.io/MultiHear/tr/"><img src="website/public/media/multihear-social-tr.png" width="1280" alt="MultiHear — Birden fazla cihaz. Tek kulaklık."></a></p>
+
 <p align="center"><img src="apps/desktop/public/multihear.svg" width="80" height="80" alt="MultiHear"></p>
 
 <h1 align="center">MultiHear</h1>
@@ -9,20 +11,31 @@
   <a href="README.md">English</a>
 </p>
 
+<p align="center"><a href="https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/MultiHear.Setup.exe"><img src="https://img.shields.io/badge/Windows%20için%20indir-Windows%20x64-40569a?style=for-the-badge" alt="Windows için indir"></a> <a href="https://heybirts.github.io/MultiHear/tr/"><img src="https://img.shields.io/badge/Resmî%20web%20sitesi-MultiHear-40569a?style=for-the-badge" alt="Resmî web sitesi"></a></p>
+
 <p align="center">
-  <a href="https://github.com/HEYBIRTS/MultiHear/releases"><img src="https://img.shields.io/github/v/release/HEYBIRTS/MultiHear?include_prereleases&filter=v%2A&sort=semver" alt="Yayımlanan sürüm"></a>
+  <a href="https://github.com/HEYBIRTS/MultiHear/releases"><img src="https://img.shields.io/github/v/release/HEYBIRTS/MultiHear?include_prereleases&filter=v%2A&sort=semver&color=40569a&labelColor=242936" alt="Yayımlanan sürüm"></a>
   <a href="https://github.com/HEYBIRTS/MultiHear/actions/workflows/windows.yml"><img src="https://github.com/HEYBIRTS/MultiHear/actions/workflows/windows.yml/badge.svg?branch=main&event=push" alt="Windows CI"></a>
-  <a href="docs/FAQ.tr.md#uyumluluk"><img src="https://img.shields.io/badge/Windows-x64-40569a" alt="Windows x64"></a>
+  <a href="docs/FAQ.tr.md#uyumluluk"><img src="https://img.shields.io/badge/Windows-x64-40569a?labelColor=242936" alt="Windows x64"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FHEYBIRTS%2FMultiHear%2Fmain%2Fapps%2Fdesktop%2Fpackage.json&query=%24.license&label=license" alt="GPL-3.0-only"></a>
 </p>
 
 <p align="center">
-  <a href="https://buymeacoffee.com/heybirts"><img src="https://img.shields.io/badge/Bana%20bir%20kahve%20%C4%B1smarla-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=000000" alt="Bana bir kahve ısmarla"></a>
+  <a href="https://buymeacoffee.com/heybirts"><img src="https://img.shields.io/badge/Bana%20bir%20kahve%20%C4%B1smarla-40569a?style=for-the-badge&logo=buymeacoffee&logoColor=ffffff" alt="Bana bir kahve ısmarla"></a>
 </p>
+
+<p align="center">
+  <a href="https://github.com/HEYBIRTS/MultiHear/releases"><img src="https://img.shields.io/github/downloads/HEYBIRTS/MultiHear/total?style=flat&color=40569a&labelColor=242936" alt="Downloads"></a>
+  <a href="https://github.com/HEYBIRTS/MultiHear/stargazers"><img src="https://img.shields.io/github/stars/HEYBIRTS/MultiHear?style=flat&color=40569a&labelColor=242936" alt="Stars"></a>
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-native?style=flat&color=40569a&labelColor=242936" alt="Rust"></a>
+  <a href="https://v2.tauri.app/"><img src="https://img.shields.io/badge/Tauri-2?style=flat&color=40569a&labelColor=242936" alt="Tauri"></a>
+</p>
+
+İndirme rozeti, tüm GitHub sürümlerindeki tüm ek dosyaların indirmelerini toplar. Tekil kullanıcı veya kurulum sayısını göstermez.
 
 MultiHear, eşleştirilmiş telefonlardan Bluetooth medya sesi alır. Telefon ve bilgisayar sesini zaten kullandığınız Windows ses çıkışından birlikte dinleyebilirsiniz.
 
-![İki bağlı örnek telefon ve kablolu ses çıkışıyla MultiHear Windows genel bakışı](website/public/media/tr-dark-overview.webp)
+![İki bağlı örnek telefon ve kablolu ses çıkışıyla MultiHear Windows genel bakışı](website/public/media/tr-dark-overview-2160.webp)
 
 ## Başlangıç
 
@@ -34,13 +47,25 @@ MultiHear, eşleştirilmiş telefonlardan Bluetooth medya sesi alır. Telefon ve
 
 ## Neler yapabilirsiniz?
 
+Oyun oynarken telefonunuzdaki müziği de dinleyin. Bilgisayar ve telefon sesini aynı kulaklıkta birleştirin veya uyumlu iki telefonu aynı çıkışa bağlayın. Dinlemeye sistem tepsisinde devam edebilirsiniz.
+
+![MultiHear Bluetooth ses akışı](docs/media/audio-flow-tr.svg)
+
 - Uyumlu eşleştirilmiş telefonları bağlayın, güvendiğiniz kaynakları işaretleyin ve otomatik yeniden bağlantıya izin verin.
 - Pencereyi kapattıktan sonra Windows sistem tepsisinden dinlemeye devam edin. Varsayılan davranış WebView2’yi kapatır. Alıcıyı durdurmak için tepsiden **MultiHear’dan çık** komutunu seçin.
 - Sekiz tanıtım sahnesini, açık ve koyu temaları, grafik seçeneklerini keşfedin. Özel yükleyici onarım, yeniden kurulum ve standart veya tam kaldırma sunar.
 
 | İlk açılış | Windows kurulumu |
 | --- | --- |
-| ![Türkçe karşılama sahnesi](website/public/media/intro-tr-1-welcome.webp) | ![MultiHear Türkçe kurulum aracı](website/public/media/setup-turkish-light-welcome.webp) |
+| ![Türkçe karşılama sahnesi](website/public/media/intro-tr-1-welcome-1280.webp) | ![MultiHear Türkçe kurulum aracı](website/public/media/setup-turkish-light-welcome-1480.webp) |
+
+## Liquid Glass · Açık ve koyu görünüm
+
+| Koyu | Açık |
+| --- | --- |
+| ![MultiHear dark](website/public/media/tr-dark-overview-2160.webp) | ![MultiHear light](website/public/media/tr-light-overview-2160.webp) |
+
+[Kurulum animasyonu](website/public/media/setup-motion.mp4) · [Sekiz tanıtım sahnesini keşfedin](https://heybirts.github.io/MultiHear/tr/#app-details)
 
 ## Uyumluluk ve yardım
 

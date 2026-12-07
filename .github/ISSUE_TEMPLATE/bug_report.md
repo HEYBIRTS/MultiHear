@@ -18,3 +18,8 @@ MultiHear version, Windows version and build, installer or portable, and device 
 ## Actual result
 
 Attach sanitized screenshots or diagnostic information where helpful. Use private vulnerability reporting for security issues.
+
+
+## Türkçe
+
+MultiHear ve Windows sürümünü, kurulum türünü ve ses aygıtı türünü belirtin. Sorunu yeniden üretme adımlarını, beklenen sonucu ve gerçekleşen davranışı yazın. Ekran görüntülerindeki kişisel cihaz adlarını gizleyin. Güvenlik sorunlarını özel bildirim kanalına iletin.
