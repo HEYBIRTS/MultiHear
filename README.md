@@ -16,6 +16,10 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FHEYBIRTS%2FMultiHear%2Fmain%2Fapps%2Fdesktop%2Fpackage.json&query=%24.license&label=license" alt="GPL-3.0-only"></a>
 </p>
 
+<p align="center">
+  <a href="https://buymeacoffee.com/heybirts"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=000000" alt="Buy me a coffee"></a>
+</p>
+
 MultiHear receives Bluetooth media from your paired phones so you can listen to it alongside PC audio through the Windows output you already use.
 
 ![MultiHear’s Windows overview with two connected sample phones and a wired playback output](website/public/media/en-dark-overview.webp)
@@ -41,6 +45,12 @@ MultiHear receives Bluetooth media from your paired phones so you can listen to 
 ## Compatibility and help
 
 Windows 11 x64 was physically tested with Intel Wireless Bluetooth and wired Realtek playback. Two paired phones played simultaneously through the same output in one test. A separate test confirmed phone and PC audio together. Windows 10 2004 or later is intended, with physical validation still pending. The desktop window needs Evergreen WebView2. Calls, microphone forwarding, and independent source routing are unavailable. [FAQ and compatibility matrix](docs/FAQ.md) · [QA report](QA_REPORT.md) · [Report a problem](https://github.com/HEYBIRTS/MultiHear/issues/new/choose)
+
+## Support MultiHear
+
+MultiHear is free and open source. If you enjoy using it, you can support its continued development and maintenance by buying me a coffee. Support is completely optional and does not unlock exclusive features. Thank you!
+
+[☕ Buy me a coffee](https://buymeacoffee.com/heybirts)
 
 ## Project and development
 
