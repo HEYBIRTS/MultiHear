@@ -17,5 +17,8 @@ if (lang === "en" && !location.hash) {
     /* The language links also work without browser storage. */
   }
 }
-if (target.querySelector("main")) hydrate(App, { target, props: { lang } });
-else mount(App, { target, props: { lang } });
+const initialTheme =
+  document.documentElement.dataset.theme === "light" ? "light" : "dark";
+const props = { lang, initialTheme } as const;
+if (target.querySelector("main")) hydrate(App, { target, props });
+else mount(App, { target, props });

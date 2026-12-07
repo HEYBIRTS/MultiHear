@@ -6,7 +6,9 @@
   import FilmDevices from "./FilmDevices.svelte";
   import { screenshot, screenshotSizes } from "./screenshots";
   import FilmInterface from "./FilmInterface.svelte";
-  let { lang }: { lang: Language } = $props();
+  type Theme = "dark" | "light";
+  let { lang, initialTheme }: { lang: Language; initialTheme?: Theme } =
+    $props();
   const base = import.meta.env.BASE_URL;
   const media = (name: string) => base + "media/" + name;
   const repo = "https://github.com/HEYBIRTS/MultiHear";
@@ -34,7 +36,12 @@
   ];
   let page = $state(0);
   let appearance = $state<"dark" | "light">("dark");
-  let siteTheme = $state<"dark" | "light">("dark");
+  let pickedTheme = $state<Theme>();
+  const siteTheme = $derived(pickedTheme ?? initialTheme ?? "dark");
+  const heroSources = $derived({
+    dark: screenshot(`${lang}-dark-overview`, screenshotSizes.hero),
+    light: screenshot(`${lang}-light-overview`, screenshotSizes.hero),
+  });
   let zoom = $state(false);
   let scene = $state(0);
   let installer = $state(0);
@@ -119,9 +126,10 @@
     }
   }
   function turnTheme() {
-    siteTheme = siteTheme === "dark" ? "light" : "dark";
+    pickedTheme = siteTheme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = pickedTheme;
     try {
-      localStorage.setItem("multihear-site-theme", siteTheme);
+      localStorage.setItem("multihear-site-theme", pickedTheme);
     } catch {
       /* Theme still switches for this visit. */
     }
@@ -147,12 +155,6 @@
     );
   }
   onMount(() => {
-    try {
-      const saved = localStorage.getItem("multihear-site-theme");
-      if (saved === "light" || saved === "dark") siteTheme = saved;
-    } catch {
-      /* Keep the initial theme. */
-    }
     const request = new AbortController();
     void fetch("https://api.github.com/repos/HEYBIRTS/MultiHear", {
       signal: request.signal,
@@ -295,15 +297,14 @@
           <div class="arc arc-two"></div>
           <div class="hero-display">
             <img
-              {...screenshot(
-                `${lang}-${siteTheme}-overview`,
-                screenshotSizes.hero,
-              )}
+              {...initialTheme ? heroSources[siteTheme] : {}}
+              data-hero-sources={JSON.stringify(heroSources)}
               alt=""
               width="1000"
               height="652"
               fetchpriority="high"
             />
+            {@html `<noscript><img alt="" width="1000" height="652" src="${heroSources.dark.src}" srcset="${heroSources.dark.srcset}" sizes="${heroSources.dark.sizes}"></noscript>`}
           </div>
           <div class="float phone">{@render icon("phone")}</div>
           <div class="float headphone">{@render icon("headset")}</div>
