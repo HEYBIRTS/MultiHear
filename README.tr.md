@@ -25,7 +25,7 @@ Telefon görüşmeleri ve bilgisayar mikrofonunu telefona aktarma bu sürümde k
 
 **Simge durumuna küçült** pencereyi görev çubuğundan erişilebilir tutar. **Kapat** seçeneği alıcıyı sistem tepsisinde çalışır durumda bırakır. Varsayılan olarak pencere ve WebView2 kapatılır. Pencereyi gizleyip kaldığınız yerden açmak için **Pencereyi tepside hazır tut** seçeneğini etkinleştirin. **Windows oturum açılışında başlat** ve **Sistem tepsisinde başlat** birlikte etkinse MultiHear, WebView2’yi yüklemeden çalışır. Tepsideki **MultiHear’dan çık** komutu bağlantıları sonlandırır ve uygulamayı kapatır. Oturum açılışı tercihi korunur.
 
-İlk etkileşimli açılışta sekiz sayfalık tanıtım gösterilir. Tanıtım ilerlemeyi kaydeder ve Ayarlar veya Hakkında bölümünden yeniden açılabilir. **Hakkında** bölümünde yüklü sürüm, sürüm kanalı, güncelleme durumu ve bildirimler yer alır. MultiHear, GitHub’daki kararlı ve beta kanallarında imzalı güncellemeleri sabitlenmiş doğrulama anahtarıyla denetler. Bluetooth sesi kullanılırken yüklemeyi erteler. [Güncelleme ve yayın yönergeleri](docs/updates.md) · [Değişiklik günlüğü](CHANGELOG.md)
+İlk etkileşimli açılışta sekiz sayfalık tanıtım gösterilir. Tanıtım ilerlemeyi kaydeder ve Ayarlar veya Hakkında bölümünden yeniden açılabilir. **Hakkında** bölümünde yüklü sürüm, sürüm kanalı, güncelleme durumu ve bildirimler yer alır. MultiHear, GitHub’daki kararlı ve beta kanallarında imzalı güncellemeleri sabitlenmiş doğrulama anahtarıyla denetler. Bluetooth sesi kullanılırken yüklemeyi erteler. [Güncelleme ve yayın yönergeleri](docs/updates.tr.md) · [Değişiklik günlüğü](CHANGELOG.md)
 
 ## Derleme ve tanılama
 
@@ -52,6 +52,8 @@ Masaüstü penceresi Microsoft Edge WebView2 Evergreen Runtime gerektirir. Çal�
 ## İndirme ve lisans
 
 Windows x64 sürümü, kurulum dosyalarıyla birlikte eşleşen kaynak kodu, üçüncü taraf bildirimlerini ve SHA-256 değerlerini sunacak. **MultiHear Setup.exe** etkileşimli kurulum, **MultiHear Portable.exe** taşınabilir kullanım, **MultiHear_0.1.0_x64-setup.exe** ise geleneksel veya sessiz kurulum içindir. Önizleme paketlerinde Windows Authenticode imzası bulunmaz. [GitHub sürümleri](https://github.com/HEYBIRTS/MultiHear/releases)
+
+Yeni v0.1.0 kurulumları Beta kanalını kullanır ve daha yeni imzalı beta sürümlerini otomatik denetler. Otomatik indirme ve kurulum isteğe bağlıdır. Mevcut kanal tercihi korunur. Kararlı kanalın akışı yayımlanmaz. [İmzalı beta akışı](https://github.com/HEYBIRTS/MultiHear/releases/tag/multihear-beta)
 
 MultiHear katkıda bulunanları projeyi garanti vermeden [yalnızca GNU GPL sürüm 3](LICENSE) kapsamında sunar. Ticari kullanım ve dağıtım GPLv3 koşullarıyla mümkündür. Dağıtılan türev çalışmalar için geçerli kaynak kodu ve lisans yükümlülükleri korunur. Üçüncü taraf bileşenleri kendi lisanslarını korur. [Üçüncü taraf bildirimleri](THIRD-PARTY-NOTICES.md)
 

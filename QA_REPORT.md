@@ -1,5 +1,11 @@
 # MultiHear v0.1.0 QA
 
+## Public v0.1.0 beta candidate
+
+The public packages were rebuilt with the Beta default and the existing pinned production key. The matching release-profile configuration test confirmed that users with no saved preference use Beta and automatic checks, while existing channel and check preferences are preserved. The custom setup embeds the exact NSIS fallback and portable cleanup program, GPLv3 text, and adopted Section 7 notice. All EXEs are Authenticode-unsigned. The stable channel remains unpublished. A newer installed application upgrade via GitHub is not yet verified.
+
+Herkese açık beta paketleri mevcut üretim doğrulama anahtarıyla yeniden derlendi. Yeni profiller Beta kanalını kullanır ve otomatik denetim açıktır. Kayıtlı kanal ve denetim tercihleri korunur. Windows Authenticode imzası bulunmaz. Kararlı kanal yayımlanmaz. GitHub üzerinden daha yeni bir sürümün uygulamaya kurulması henüz doğrulanmadı.
+
 ## HEYBIRTS/MultiHear publication verification
 
 - The confirmed MultiHear copyright authority approved the narrow GPLv3 section 7 permission. The project license, loader permission, and bundled Microsoft SDK notices were packaged separately. The Windows source and installer candidates were rebuilt with the production public key and exact GitHub repository URL.

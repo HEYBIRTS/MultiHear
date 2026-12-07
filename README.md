@@ -14,6 +14,8 @@ Listen to Bluetooth media from your phone and PC through the same Windows headph
 
 The Windows x64 release will provide the installers, matching source, third-party notices, and SHA-256 checksums. The NSIS updater installer uses the versioned filename shown below. The preview EXEs lack Windows Authenticode signatures. [GitHub Releases](https://github.com/HEYBIRTS/MultiHear/releases)
 
+New v0.1.0 installs default to Beta and automatically check for newer signed beta releases. Automated download and installation are opt-in. Existing channel preferences are retained. The stable feed stays unpublished. [Signed beta feed](https://github.com/HEYBIRTS/MultiHear/releases/tag/multihear-beta)
+
 | File | Use |
 | --- | --- |
 | **MultiHear Setup.exe** | Interactive setup, repair, reinstall, and uninstall |

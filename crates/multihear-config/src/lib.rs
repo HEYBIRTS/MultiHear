@@ -94,7 +94,11 @@ impl Default for Preferences {
             auto_check_updates: true,
             auto_download_updates: false,
             auto_install_updates: false,
-            update_channel: UpdateChannel::Stable,
+            update_channel: if option_env!("MULTIHEAR_RELEASE_CHANNEL") == Some("beta") {
+                UpdateChannel::Beta
+            } else {
+                UpdateChannel::Stable
+            },
             skipped_update: None,
             onboarding_version: 0,
             onboarding_page: 0,
@@ -277,6 +281,28 @@ fn save_json(destination: &Path, value: &impl Serialize) -> io::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn release_channel_seeds_missing_preferences_and_respects_existing_choices() {
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("settings.json");
+        let expected = option_env!("MULTIHEAR_RELEASE_CHANNEL").unwrap_or("stable");
+        assert_eq!(
+            load_from(&path).unwrap().preferences.update_channel.name(),
+            expected
+        );
+        assert!(load_from(&path).unwrap().preferences.auto_check_updates);
+        for channel in ["stable", "beta"] {
+            fs::write(
+                &path,
+                format!(r#"{{"updateChannel":"{channel}","autoCheckUpdates":false}}"#),
+            )
+            .unwrap();
+            let saved = load_from(&path).unwrap().preferences;
+            assert_eq!(saved.update_channel.name(), channel);
+            assert!(!saved.auto_check_updates);
+        }
+    }
 
     #[test]
     fn oversized_settings_recover_without_overwriting_original() {
