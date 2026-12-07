@@ -1,0 +1,45 @@
+{
+  "current": {
+    "tag": "v0.1.0",
+    "beta": true,
+    "url": "https://github.com/HEYBIRTS/MultiHear/releases/tag/v0.1.0",
+    "assets": [
+      {
+        "name": "MultiHear-v0.1.0-Source.zip",
+        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/MultiHear-v0.1.0-Source.zip",
+        "bytes": 124007206
+      },
+      {
+        "name": "MultiHear-v0.1.0-Third-Party-Notices.zip",
+        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/MultiHear-v0.1.0-Third-Party-Notices.zip",
+        "bytes": 1230064
+      },
+      {
+        "name": "MultiHear.Portable.exe",
+        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/MultiHear.Portable.exe",
+        "bytes": 14880768
+      },
+      {
+        "name": "MultiHear.Setup.exe",
+        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/MultiHear.Setup.exe",
+        "bytes": 13795840
+      },
+      {
+        "name": "MultiHear_0.1.0_x64-setup.exe",
+        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/MultiHear_0.1.0_x64-setup.exe",
+        "bytes": 7514735
+      },
+      {
+        "name": "MultiHear_0.1.0_x64-setup.exe.sig",
+        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/MultiHear_0.1.0_x64-setup.exe.sig",
+        "bytes": 440
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/SHA256SUMS.txt",
+        "bytes": 762
+      }
+    ]
+  },
+  "stable": null
+}

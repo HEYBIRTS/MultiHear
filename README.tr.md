@@ -1,60 +1,66 @@
-# MultiHear
+<p align="center"><img src="apps/desktop/public/multihear.svg" width="80" height="80" alt="MultiHear"></p>
 
-**Birden çok cihaz. Tek kulaklık.**
+<h1 align="center">MultiHear</h1>
+<p align="center"><strong>Birden fazla cihaz. Tek kulaklık.</strong></p>
+<p align="center">
+  <a href="https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/MultiHear.Setup.exe"><strong>Windows için indir</strong></a> ·
+  <a href="https://heybirts.github.io/MultiHear/tr/"><strong>Resmî web sitesi</strong></a> ·
+  <a href="https://github.com/HEYBIRTS/MultiHear/releases">Tüm sürümler</a> ·
+  <a href="README.md">English</a>
+</p>
 
-[English](README.md) · [Lisans](LICENSE) · [Kurulum ve bakım](docs/installer.md) · [Sorun bildir](https://github.com/HEYBIRTS/MultiHear/issues/new/choose)
+<p align="center">
+  <a href="https://github.com/HEYBIRTS/MultiHear/releases"><img src="https://img.shields.io/github/v/release/HEYBIRTS/MultiHear?include_prereleases&filter=v%2A&sort=semver" alt="Yayımlanan sürüm"></a>
+  <a href="https://github.com/HEYBIRTS/MultiHear/actions/workflows/windows.yml"><img src="https://github.com/HEYBIRTS/MultiHear/actions/workflows/windows.yml/badge.svg?branch=main&event=push" alt="Windows CI"></a>
+  <a href="docs/FAQ.tr.md#uyumluluk"><img src="https://img.shields.io/badge/Windows-x64-40569a" alt="Windows x64"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FHEYBIRTS%2FMultiHear%2Fmain%2Fapps%2Fdesktop%2Fpackage.json&query=%24.license&label=license" alt="GPL-3.0-only"></a>
+</p>
 
-![Örnek Bluetooth kaynaklarıyla MultiHear genel görünümü](docs/media/overview.webp)
+MultiHear, eşleştirilmiş telefonlardan Bluetooth medya sesi alır. Telefon ve bilgisayar sesini zaten kullandığınız Windows ses çıkışından birlikte dinleyebilirsiniz.
 
-MultiHear, Bluetooth ile bağlı bir telefonun sesini Windows ses çıkışına yönlendirir. Telefon ve bilgisayar sesini aynı kulaklık veya hoparlörden dinleyebilirsiniz.
+![İki bağlı örnek telefon ve kablolu ses çıkışıyla MultiHear Windows genel bakışı](website/public/media/tr-dark-overview.webp)
 
-## Kullanım
+## Başlangıç
 
-1. Telefonu Windows Bluetooth ayarlarından eşleştirin.
-2. MultiHear’da cihazın yanındaki **Bağlan** düğmesini seçin.
-3. Telefonda medya oynatın. Gerekirse ses çıkışı olarak bilgisayarı seçin.
-4. Otomatik bağlantı için **Cihaz tercihleri** altında önce **Bu cihaza güven**, ardından **Otomatik bağlan** seçeneğini açın.
+1. Resmî [v0.1.0 Windows beta sürümünden](https://github.com/HEYBIRTS/MultiHear/releases/tag/v0.1.0) **MultiHear Setup.exe** dosyasını indirip çalıştırın. [Taşınabilir EXE](https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/MultiHear.Portable.exe) ve [geleneksel NSIS yükleyicisi](https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/MultiHear_0.1.0_x64-setup.exe) de sunulur.
+2. **Windows Ayarları → Bluetooth ve cihazlar** üzerinden telefonunuzu eşleştirin. MultiHear’ı açın ve telefonun yanındaki **Bağlan** düğmesini seçin.
+3. Telefonda medya oynatın. Gerekirse telefonun ses çıkışı olarak bilgisayarı seçin. Bilgisayar sesini aynı Windows çıkışından oynatın.
 
-**Bağlı** durumu, Windows’un ses bağlantısını açtığını bildirir. Medyanın gerçekten oynatıldığını dinleyerek doğrulayabilirsiniz.
+**Windows SmartScreen:** v0.1.0 EXE dosyalarında Authenticode imzası yoktur. Windows, bilinmeyen yayımcı veya itibar uyarısı gösterebilir. Dosyayı resmî sürümden indirin ve çalıştırmadan önce SHA-256 değerini karşılaştırın. Yönetilen bilgisayarlar uygulamayı engelleyebilir. Tauri güncelleme imzası güncelleme içeriğini doğrular. Windows yayımcı imzası ayrı bir doğrulamadır. [Doğrulama adımları](docs/FAQ.tr.md#windows-smartscreen-ve-sağlama-toplamları) · [Microsoft SmartScreen kılavuzu](https://learn.microsoft.com/tr-tr/windows/apps/package-and-deploy/smartscreen-reputation)
 
-Bluetooth kaynak listesi Windows’taki eşleştirmeleri izler. Windows’tan kaldırılan telefon MultiHear listesinden de çıkar ve o telefona ait güven ile otomatik bağlantı tercihleri silinir. Eşleştirmesi devam eden bir telefonun ses arabirimi geçici olarak kullanılamıyorsa güven tercihi korunur.
+## Neler yapabilirsiniz?
 
-**Ses** ve **Ayarlar** sayfalarında etkin Windows varsayılan çıkışını görebilir, bir ses çıkışını ve isteğe bağlı bir yedek aygıtı kaydedebilirsiniz. **Windows varsayılanını izle** seçeneği geçerli Windows çıkışını kullanır. Bir aygıt yeniden kullanılabilir olduğunda uygulama onu Windows kimliğinden tanır ve yeniden önerir. Ses çıkışını değiştirmek için **Windows Ses ayarlarını aç** düğmesini kullanın ve aygıtı Windows’ta seçin. Bu değişiklik Windows varsayılanını etkiler. Arka plandaki alıcı da Windows ses yönlendirmesini kullanır.
+- Uyumlu eşleştirilmiş telefonları bağlayın, güvendiğiniz kaynakları işaretleyin ve otomatik yeniden bağlantıya izin verin.
+- Pencereyi kapattıktan sonra Windows sistem tepsisinden dinlemeye devam edin. Varsayılan davranış WebView2’yi kapatır. Alıcıyı durdurmak için tepsiden **MultiHear’dan çık** komutunu seçin.
+- Sekiz tanıtım sahnesini, açık ve koyu temaları, grafik seçeneklerini keşfedin. Özel yükleyici onarım, yeniden kurulum ve standart veya tam kaldırma sunar.
 
-Telefon görüşmeleri ve bilgisayar mikrofonunu telefona aktarma bu sürümde kullanılamaz. Arama sonrasında telefon medyası duyulmazsa telefonda önce kendi hoparlörünü, ardından bilgisayarı seçin. [Windows ses incelemesi](docs/windows-audio.md)
+| İlk açılış | Windows kurulumu |
+| --- | --- |
+| ![Türkçe karşılama sahnesi](website/public/media/intro-tr-1-welcome.webp) | ![MultiHear Türkçe kurulum aracı](website/public/media/setup-turkish-light-welcome.webp) |
 
-**Simge durumuna küçült** pencereyi görev çubuğundan erişilebilir tutar. **Kapat** seçeneği alıcıyı sistem tepsisinde çalışır durumda bırakır. Varsayılan olarak pencere ve WebView2 kapatılır. Pencereyi gizleyip kaldığınız yerden açmak için **Pencereyi tepside hazır tut** seçeneğini etkinleştirin. **Windows oturum açılışında başlat** ve **Sistem tepsisinde başlat** birlikte etkinse MultiHear, WebView2’yi yüklemeden çalışır. Tepsideki **MultiHear’dan çık** komutu bağlantıları sonlandırır ve uygulamayı kapatır. Oturum açılışı tercihi korunur.
+## Uyumluluk ve yardım
 
-İlk etkileşimli açılışta sekiz sayfalık tanıtım gösterilir. Tanıtım ilerlemeyi kaydeder ve Ayarlar veya Hakkında bölümünden yeniden açılabilir. **Hakkında** bölümünde yüklü sürüm, sürüm kanalı, güncelleme durumu ve bildirimler yer alır. MultiHear, GitHub’daki kararlı ve beta kanallarında imzalı güncellemeleri sabitlenmiş doğrulama anahtarıyla denetler. Bluetooth sesi kullanılırken yüklemeyi erteler. [Güncelleme ve yayın yönergeleri](docs/updates.tr.md) · [Değişiklik günlüğü](CHANGELOG.md)
+Windows 11 x64, Intel Wireless Bluetooth ve Realtek kablolu ses çıkışıyla fiziksel olarak test edildi. Bir denemede eşleşmiş iki telefon aynı çıkışta eşzamanlı çaldı. Başka bir denemede telefon ve bilgisayar sesi birlikte doğrulandı. Windows 10 2004 ve üzeri hedeflenir. Windows 10 fiziksel doğrulaması henüz yapılmadı. Masaüstü penceresi için WebView2 Evergreen gerekir. Arama, mikrofon aktarımı ve kaynak başına bağımsız yönlendirme kullanılamaz. [SSS ve uyumluluk tablosu](docs/FAQ.tr.md) · [QA raporu](QA_REPORT.md) · [Sorun bildir](https://github.com/HEYBIRTS/MultiHear/issues/new/choose)
 
-## Derleme ve tanılama
+## Proje ve geliştirme
 
-Etkileşimli kurulum, onarım veya kaldırma için **MultiHear Setup.exe** dosyasını kullanın. Standart kaldırma kişisel ayarları korur. Tam kaldırma, uygulama profilini silmeden önce onay ister. NSIS paketi sessiz kurulum için kullanılabilir. [Windows kurulum ve bakım kılavuzu](docs/installer.md)
+Yerel Rust alıcısı, korumalı bir yerel adlandırılmış kanal üzerinden haberleşir. Tauri/Svelte arayüzü WebView2 ile açılır. Hesap veya bulutta ses işleme gerekmez. Yeni kurulumlar imzalı Beta akışını otomatik denetler. İndirme ve kurulum isteğe bağlıdır. GitHub üzerinden gerçek yükseltmenin doğrulanması için daha yeni imzalı bir beta gerekir. [Mimari](docs/windows-audio.md) · [Güncellemeler](docs/updates.tr.md) · [Yol haritası](docs/ROADMAP.md#türkçe)
 
-Windows x64, Microsoft C++ derleme araçları, Windows SDK, Evergreen WebView2, Rust ve Node.js gerekir. Ayrıntılı komutlar için [İngilizce kılavuza](README.md) bakın.
+<details>
+<summary>Windows’ta derleme</summary>
+
+Windows x64, Rust 1.100.1, Windows SDK içeren Visual Studio C++ Build Tools, Node.js 22.12 veya üzeri, PowerShell 7 ve Evergreen WebView2 kullanın. Bağımsız kurulum aracı Windows .NET Framework derleyicisini kullanır.
 
 ```powershell
-cargo run --locked -p multihear-cli -- probe
-cargo run --locked -p multihear-cli -- outputs
-cargo run --locked -p multihear-cli -- telephony-probe
-cargo run --locked -p multihear-cli -- agent-status
-Set-Location apps/desktop
-npm ci
-npm run tauri build -- --target x86_64-pc-windows-msvc -- --locked
+npm ci --prefix apps/desktop
+npm --prefix apps/desktop run check
+cargo test --locked --workspace
+npm --prefix apps/desktop run tauri -- build --target x86_64-pc-windows-msvc -- --locked
+./scripts/build-setup.ps1
 ```
 
-Ayarlar `%LOCALAPPDATA%\MultiHear` altında saklanır. **Tanılamayı dışa aktar**, cihaz ve çıkış adlarıyla Bluetooth kimlikleri çıkarılmış bir yerel rapor oluşturur. Ses kaydı oluşturulmaz.
+Çıktılar `target/x86_64-pc-windows-msvc/release` altına yazılır. Kontrollerin tamamı için [katkı kılavuzuna](CONTRIBUTING.md) bakın.
 
-Windows 11 x64 derleme 26300.9974 üzerinde Intel Wireless Bluetooth ve Realtek ses çıkışıyla telefon ve bilgisayar sesinin birlikte çaldığı doğrulandı. Ayrı bir dinleme denemesinde iki eşleşmiş telefonun sesi aynı bilgisayar çıkışında birlikte duyuldu. Windows 10 2004 ve sonrası ile Windows 11 x64 hedeflenir. Diğer Windows sürümleri ve ses donanımları ayrıca doğrulanmalıdır. Telefon görüşmeleri, bilgisayar mikrofonunu telefona aktarma ve kaynak başına bağımsız ses yönlendirme desteklenen özellikler arasında değildir. [QA raporu](QA_REPORT.md)
+</details>
 
-Masaüstü penceresi Microsoft Edge WebView2 Evergreen Runtime gerektirir. Çalışma zamanı yüklü değilse NSIS yükleyicisi Microsoft’un kurulum programını indirir. Bu adım internet bağlantısı gerektirir.
-
-## İndirme ve lisans
-
-Windows x64 sürümü, kurulum dosyalarıyla birlikte eşleşen kaynak kodu, üçüncü taraf bildirimlerini ve SHA-256 değerlerini sunacak. **MultiHear Setup.exe** etkileşimli kurulum, **MultiHear Portable.exe** taşınabilir kullanım, **MultiHear_0.1.0_x64-setup.exe** ise geleneksel veya sessiz kurulum içindir. Önizleme paketlerinde Windows Authenticode imzası bulunmaz. [GitHub sürümleri](https://github.com/HEYBIRTS/MultiHear/releases)
-
-Yeni v0.1.0 kurulumları Beta kanalını kullanır ve daha yeni imzalı beta sürümlerini otomatik denetler. Otomatik indirme ve kurulum isteğe bağlıdır. Mevcut kanal tercihi korunur. Kararlı kanalın akışı yayımlanmaz. [İmzalı beta akışı](https://github.com/HEYBIRTS/MultiHear/releases/tag/multihear-beta)
-
-MultiHear katkıda bulunanları projeyi garanti vermeden [yalnızca GNU GPL sürüm 3](LICENSE) kapsamında sunar. Ticari kullanım ve dağıtım GPLv3 koşullarıyla mümkündür. Dağıtılan türev çalışmalar için geçerli kaynak kodu ve lisans yükümlülükleri korunur. Üçüncü taraf bileşenleri kendi lisanslarını korur. [Üçüncü taraf bildirimleri](THIRD-PARTY-NOTICES.md)
-
-[GPLv3 7. madde ek izni](LICENSE-EXCEPTION.md) yalnızca belirtilen Microsoft x64 statik yükleyicisini kapsar. MultiHear kaynak kodu ve GPL kapsamındaki değişiklikler için GPLv3 koşulları ve karşılık gelen kaynak yükümlülükleri geçerlidir.
+MultiHear, Microsoft’un sabitlenmiş yükleyicisi için dar kapsamlı GPLv3 7. madde izniyle **yalnız GNU GPLv3** kapsamında sunulur. Ticari dağıtım geçerli lisans koşullarıyla mümkündür. Kapsanan dağıtımlarda karşılık gelen kaynak sağlanmalıdır. [Lisans](LICENSE) · [Yükleyici izni](LICENSE-EXCEPTION.md) · [Üçüncü taraf bildirimleri](THIRD-PARTY-NOTICES.md) · [Güvenlik](SECURITY.md)

@@ -20,6 +20,12 @@ Herkese açık beta paketleri mevcut üretim doğrulama anahtarıyla yeniden der
 - Native tray startup avoided WebView2. Closing the window kept the receiver alive, reopening reused that receiver, and explicit Quit released the app, receiver, and IPC. Native onboarding covered English and Turkish, reduced motion, and hide/minimize suspension.
 - An isolated Windows installation exercised standalone setup, same-version reinstall, repair, upgrade from the archived payload with an older version marker, and rejection of downgrade actions. Standard uninstall preserved saved state. Explicit complete removal reset onboarding. Locked data and redirected folders were rejected. The fallback installer also passed unattended cleanup.
 
+## Receiver idle measurement
+
+In one 24.01-second Windows idle sample, the native receiver used 19.49 MiB working set and 4.55 MiB private memory. The tray host measured 15.19 MiB working set. No app-owned WebView2 process was running. This is a specific QA observation for the measured processes.
+
+Tek bir 24,01 saniyelik Windows boşta testinde yerel alıcının çalışma kümesi 19,49 MiB ve özel belleği 4,55 MiB ölçüldü. Tepsi işleminin çalışma kümesi 15,19 MiB idi. Uygulamaya ait bir WebView2 işlemi çalışmıyordu. Bu değerler yalnızca ölçülen işlemlere ve test koşullarına aittir.
+
 ## Publication validation
 
 The follow-up Windows run verified the two close modes, startup-to-tray, tray Show and full Quit on the rebuilt app, and recorded the approved installed-instance restart. Eight onboarding scenes were checked in both languages. The current release candidates include the tray-page preference grouping from that accepted build. These are retained results.
