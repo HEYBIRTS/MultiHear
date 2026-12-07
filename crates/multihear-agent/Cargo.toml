@@ -1,0 +1,13 @@
+[package]
+name = "multihear-agent"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+multihear-core.workspace = true
+multihear-ipc.workspace = true
+tokio.workspace = true

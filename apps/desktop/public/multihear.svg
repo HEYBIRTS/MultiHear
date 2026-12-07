@@ -1,0 +1,6 @@
+<!-- MultiHear-authored portions: GPL-3.0-only with the permission in LICENSE-EXCEPTION.md. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><linearGradient id="tile" x2="0.8" y2="1"><stop stop-color="#abdbff"/><stop offset="1" stop-color="#4269df"/></linearGradient></defs>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#tile)"/>
+  <path d="M17 28v8m8-14v20m7-25v30m7-25v20m8-14v8" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

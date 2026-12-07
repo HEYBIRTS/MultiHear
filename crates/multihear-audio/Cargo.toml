@@ -1,0 +1,27 @@
+[package]
+name = "multihear-audio"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-collections = "0.3"
+windows-core = "0.62"
+windows = { workspace = true, features = [
+    "ApplicationModel_Calls",
+    "Devices_Bluetooth",
+    "Devices_Enumeration",
+    "Foundation_Collections",
+    "Foundation_Metadata",
+    "Media_Audio",
+    "Win32_Media_Audio",
+    "Win32_Storage_Packaging_Appx",
+    "Win32_Devices_FunctionDiscovery",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+    "Win32_UI_Shell_PropertiesSystem"
+] }

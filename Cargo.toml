@@ -1,0 +1,33 @@
+[workspace]
+members = [
+    "crates/multihear-audio",
+    "crates/multihear-cli",
+    "crates/multihear-config",
+    "crates/multihear-core",
+    "crates/multihear-agent",
+    "crates/multihear-ipc",
+    "apps/desktop/src-tauri",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "GPL-3.0-only"
+repository = "https://github.com/HEYBIRTS/MultiHear"
+publish = false
+
+[workspace.metadata.multihear]
+license-exception = "LICENSE-EXCEPTION.md"
+
+[workspace.dependencies]
+multihear-audio = { path = "crates/multihear-audio" }
+multihear-config = { path = "crates/multihear-config" }
+multihear-core = { path = "crates/multihear-core" }
+multihear-agent = { path = "crates/multihear-agent" }
+multihear-ipc = { path = "crates/multihear-ipc" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros", "net", "io-util"] }
+windows = "0.62"

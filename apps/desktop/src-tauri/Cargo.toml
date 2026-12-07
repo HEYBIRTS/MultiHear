@@ -1,0 +1,39 @@
+[package]
+name = "multihear-desktop"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+native-profile = ["dep:webview2-com"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde.workspace = true
+serde_json.workspace = true
+multihear-config.workspace = true
+multihear-core.workspace = true
+multihear-ipc.workspace = true
+tokio.workspace = true
+tauri-plugin-updater = "2.14.1"
+tauri-plugin-single-instance = "2.5.5"
+semver = "1.0.28"
+minisign-verify = "0.3.0"
+base64 = "0.23.1"
+reqwest = { version = "0.13", default-features = false }
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
+
+[target.'cfg(windows)'.dependencies]
+multihear-agent.workspace = true
+windows = { workspace = true, features = ["Win32_Globalization", "Win32_Graphics_Dwm", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Power", "Win32_System_RemoteDesktop", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+winreg = "0.56"
+webview2-com = { version = "=0.39.1", optional = true }
+
+[dev-dependencies]
+tauri = { version = "2", features = ["test"] }

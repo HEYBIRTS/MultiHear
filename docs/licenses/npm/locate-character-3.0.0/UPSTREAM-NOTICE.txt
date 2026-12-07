@@ -1,0 +1,2 @@
+locate-character 3.0.0 is published by the upstream project under the MIT license in its package metadata.
+Its exact registry tarball is included. The publisher did not include a separate license file.

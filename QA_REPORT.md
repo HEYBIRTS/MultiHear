@@ -1,0 +1,25 @@
+# MultiHear v0.1.0 QA
+
+## HEYBIRTS/MultiHear publication verification
+
+- The confirmed MultiHear copyright authority approved the narrow GPLv3 section 7 permission. The project license, loader permission, and bundled Microsoft SDK notices were packaged separately. The Windows source and installer candidates were rebuilt with the production public key and exact GitHub repository URL.
+- Verified a production-signed stable manifest and the exact version-bound NSIS payload against the pinned public key. The public key file SHA-256 is `93ca08c5ac58ab14910d3f1a1d728789187fb63b880d2f87e3cba9d2a29659ec`. Windows Authenticode is separate and was not applied.
+- In an isolated local Tauri test build, an ephemeral key signed beta metadata and a harmless NSIS fixture. A v0.1.0 test client accepted v0.1.1-beta.1 on beta and rejected it on stable. Signature checks rejected changed metadata, a changed installer, and a substituted version. Tauri's Windows handoff ran the fixture and wrote its version marker. The fixture did not install MultiHear or exercise live GitHub delivery.
+- A real update from hosted GitHub Releases still awaits a public newer version, channel assets, and an isolated installed client. The production build did not repeat physical audio or tray acceptance tests.
+
+## Verified on Windows
+
+- Windows 11 x64 build 26300.9974, Intel Wireless Bluetooth, and Realtek wired playback. A listening test confirmed phone and PC audio together. A separate listening test confirmed two paired phones audible at the same time through the same PC output.
+- After Windows unpaired a previously configured phone, the rebuilt receiver omitted it at startup and after refresh and restart. Regression fixtures checked policy retirement, temporary source loss and independence of another connection.
+- Native tray startup avoided WebView2. Closing the window kept the receiver alive, reopening reused that receiver, and explicit Quit released the app, receiver, and IPC. Native onboarding covered English and Turkish, reduced motion, and hide/minimize suspension.
+- An isolated Windows installation exercised standalone setup, same-version reinstall, repair, upgrade from the archived payload with an older version marker, and rejection of downgrade actions. Standard uninstall preserved saved state. Explicit complete removal reset onboarding. Locked data and redirected folders were rejected. The fallback installer also passed unattended cleanup.
+
+## Publication validation
+
+The follow-up Windows run verified the two close modes, startup-to-tray, tray Show and full Quit on the rebuilt app, and recorded the approved installed-instance restart. Eight onboarding scenes were checked in both languages. The current release candidates include the tray-page preference grouping from that accepted build. These are retained results.
+
+The clean publication source was checked separately and used for rebuilding the Windows release candidates. Cargo formatting, Clippy, 19 workspace tests, frontend localization and type checks, and both installer builds passed. The publication assets carry a matching SHA-256 manifest. The custom installer embeds the identical NSIS fallback and byte-identical GNU license. The built frontend includes the license text. Packaging inspected executable versions and Authenticode status, and source and notice ZIP integrity.
+
+## Open validation
+
+A Windows image without Evergreen WebView2, additional adapters and outputs, actual sign-in, hands-free calling, and a real signed GitHub upgrade remain unverified. The Windows executables do not carry Authenticode signatures. The NSIS updater installer and channel metadata carry Tauri signatures. See the [redistribution review](docs/redistribution.md) for the adopted loader permission and its scope.

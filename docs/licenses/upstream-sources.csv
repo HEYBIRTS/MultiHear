@@ -1,0 +1,10 @@
+archive,upstream repository,archive ref,upstream commit,SHA-256
+clsx-2.1.1-source.tar.gz,https://github.com/lukeed/clsx,925494cf31bcd97d3337aacd34e659e80cae7fe2,925494cf31bcd97d3337aacd34e659e80cae7fe2,90b01de6b585bd1f2a86edee60a0142e2d4ac3347ae9dc297a76033eb4b77e73
+esbuild-0.28.2-source.tar.gz,https://github.com/evanw/esbuild,v0.28.2,609683d892977362a0f99026cb74b96263d728a9,300162f899361d9f0263065f8728ef9086dcfc1a3d36bcbc4e0abe5de9c58bf8
+esm-env-1.2.2-source.tar.gz,https://github.com/benmccann/esm-env,29965dc0db750c27616db85262817f5d40e6cc79,29965dc0db750c27616db85262817f5d40e6cc79,5b8f67206d1c5c95b951c968da158f41c4b4dcb5036c0d8361d0c85dd9732530
+inter-4.1-source.tar.gz,https://github.com/rsms/inter,v4.1,e3a3d4c57d5ecc01453a575621882a384c1995a3,29eecf215cdc21a446718939b7729bb8c2012f19014013e21cb378903335183f
+lucide-1.88.0-source.tar.gz,https://github.com/lucide-icons/lucide,2f44fd7ca3943a86f73de4416ab316c8261eb232,2f44fd7ca3943a86f73de4416ab316c8261eb232,4800a893029ac07021011425cfc464f4bc2378bacec51b3dc76ace9824a400f3
+nsis-3.13-source.tar.gz,https://github.com/kichik/nsis,a4ba28e60bd9e7c271cd2bfc1558889ce3355653,a4ba28e60bd9e7c271cd2bfc1558889ce3355653,bf9ebdefc2b26850bc5da8f2f505cb34aa364dd8cf49dd49f93d532c94accb4a
+nsis-tauri-utils-0.6.1-source.tar.gz,https://github.com/tauri-apps/nsis-tauri-utils,0e7fc3e4bb8abef88a58c2f8a0644c75bf4334ab,0e7fc3e4bb8abef88a58c2f8a0644c75bf4334ab,3d177dfd700632a441d8239e33d22dda2c5f8158b2ae3d3d59afb1628e4e8c33
+tauri-api-2.13.0-source.tar.gz,https://github.com/tauri-apps/tauri,fa3ee9f3994658b4c3553fbae2a992ea2ee8fe30,fa3ee9f3994658b4c3553fbae2a992ea2ee8fe30,66e9a3d16c7a8d9f1f63b34bf2b2c8b8dac1faa82c3cc8a85a58fa1a3eba0501
+tauri-cli-2.13.0-source.tar.gz,https://github.com/tauri-apps/tauri,9379ff12ec0d87b969bb3e845acc5e34f19f5b31,9379ff12ec0d87b969bb3e845acc5e34f19f5b31,1012de4f6f740a49d6087a30fae37c84c7c6244faecfac8210072a597a0d1f52

@@ -1,0 +1,18 @@
+[package]
+name = "multihear-cli"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "multihear"
+path = "src/main.rs"
+
+[target.'cfg(windows)'.dependencies]
+multihear-audio.workspace = true
+multihear-core.workspace = true
+multihear-ipc.workspace = true
+tokio.workspace = true
