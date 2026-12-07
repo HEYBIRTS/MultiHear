@@ -16,6 +16,10 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FHEYBIRTS%2FMultiHear%2Fmain%2Fapps%2Fdesktop%2Fpackage.json&query=%24.license&label=license" alt="GPL-3.0-only"></a>
 </p>
 
+<p align="center">
+  <a href="https://buymeacoffee.com/heybirts"><img src="https://img.shields.io/badge/Bana%20bir%20kahve%20%C4%B1smarla-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=000000" alt="Bana bir kahve ısmarla"></a>
+</p>
+
 MultiHear, eşleştirilmiş telefonlardan Bluetooth medya sesi alır. Telefon ve bilgisayar sesini zaten kullandığınız Windows ses çıkışından birlikte dinleyebilirsiniz.
 
 ![İki bağlı örnek telefon ve kablolu ses çıkışıyla MultiHear Windows genel bakışı](website/public/media/tr-dark-overview.webp)
@@ -41,6 +45,12 @@ MultiHear, eşleştirilmiş telefonlardan Bluetooth medya sesi alır. Telefon ve
 ## Uyumluluk ve yardım
 
 Windows 11 x64, Intel Wireless Bluetooth ve Realtek kablolu ses çıkışıyla fiziksel olarak test edildi. Bir denemede eşleşmiş iki telefon aynı çıkışta eşzamanlı çaldı. Başka bir denemede telefon ve bilgisayar sesi birlikte doğrulandı. Windows 10 2004 ve üzeri hedeflenir. Windows 10 fiziksel doğrulaması henüz yapılmadı. Masaüstü penceresi için WebView2 Evergreen gerekir. Arama, mikrofon aktarımı ve kaynak başına bağımsız yönlendirme kullanılamaz. [SSS ve uyumluluk tablosu](docs/FAQ.tr.md) · [QA raporu](QA_REPORT.md) · [Sorun bildir](https://github.com/HEYBIRTS/MultiHear/issues/new/choose)
+
+## MultiHear’a destek ol
+
+MultiHear ücretsiz ve açık kaynaklıdır. Uygulamayı beğendiyseniz bana bir kahve ısmarlayarak projenin geliştirilmesine ve bakımına destek olabilirsiniz. Destek tamamen gönüllüdür; hiçbir özellik ödeme yapmanızı gerektirmez. Teşekkürler!
+
+[☕ Bana bir kahve ısmarla](https://buymeacoffee.com/heybirts)
 
 ## Proje ve geliştirme
 
