@@ -1,62 +1,62 @@
 {
   "current": {
-    "tag": "v0.2.0-beta.2",
+    "tag": "v0.2.0-beta.4",
     "beta": true,
-    "url": "https://github.com/HEYBIRTS/MultiHear/releases/tag/v0.2.0-beta.2",
+    "url": "https://github.com/HEYBIRTS/MultiHear/releases/tag/v0.2.0-beta.4",
     "assets": [
       {
         "name": "latest.json",
-        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.2/latest.json",
-        "bytes": 3451
+        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.4/latest.json",
+        "bytes": 1944
       },
       {
         "name": "latest.json.sig",
-        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.2/latest.json.sig",
+        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.4/latest.json.sig",
         "bytes": 424
       },
       {
-        "name": "MultiHear-v0.2.0-beta.2-Source.zip",
-        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.2/MultiHear-v0.2.0-beta.2-Source.zip",
-        "bytes": 135504102
+        "name": "MultiHear-v0.2.0-beta.4-Source.zip",
+        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.4/MultiHear-v0.2.0-beta.4-Source.zip",
+        "bytes": 135506762
       },
       {
-        "name": "MultiHear-v0.2.0-beta.2-Third-Party-Notices.zip",
-        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.2/MultiHear-v0.2.0-beta.2-Third-Party-Notices.zip",
+        "name": "MultiHear-v0.2.0-beta.4-Third-Party-Notices.zip",
+        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.4/MultiHear-v0.2.0-beta.4-Third-Party-Notices.zip",
         "bytes": 1230064
       },
       {
         "name": "MultiHear.Portable.exe",
-        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.2/MultiHear.Portable.exe",
+        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.4/MultiHear.Portable.exe",
         "bytes": 15360000
       },
       {
         "name": "MultiHear.Setup.exe",
-        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.2/MultiHear.Setup.exe",
-        "bytes": 14352384
+        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.4/MultiHear.Setup.exe",
+        "bytes": 14356480
       },
       {
-        "name": "MultiHear_0.2.0-beta.2_x64-setup.exe",
-        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.2/MultiHear_0.2.0-beta.2_x64-setup.exe",
-        "bytes": 7823155
+        "name": "MultiHear_0.2.0-beta.4_x64-setup.exe",
+        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.4/MultiHear_0.2.0-beta.4_x64-setup.exe",
+        "bytes": 7826236
       },
       {
-        "name": "MultiHear_0.2.0-beta.2_x64-setup.exe.sig",
-        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.2/MultiHear_0.2.0-beta.2_x64-setup.exe.sig",
+        "name": "MultiHear_0.2.0-beta.4_x64-setup.exe.sig",
+        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.4/MultiHear_0.2.0-beta.4_x64-setup.exe.sig",
         "bytes": 456
       },
       {
         "name": "Release-Notes.en.md",
-        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.2/Release-Notes.en.md",
-        "bytes": 1201
+        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.4/Release-Notes.en.md",
+        "bytes": 549
       },
       {
         "name": "Release-Notes.tr.md",
-        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.2/Release-Notes.tr.md",
-        "bytes": 1425
+        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.4/Release-Notes.tr.md",
+        "bytes": 552
       },
       {
         "name": "SHA256SUMS.txt",
-        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.2/SHA256SUMS.txt",
+        "url": "https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.4/SHA256SUMS.txt",
         "bytes": 932
       }
     ]

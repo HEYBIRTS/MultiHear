@@ -20,3 +20,10 @@ Gerçek GitHub yükseltmesi ancak daha yeni bir imzalı sürüm uygulama tarafı
 [Installed and portable updates, recovery and limitations / Kurulu ve taşınabilir sürümlerin güncellenmesi, kurtarma ve sınırlamalar](release-notes/0.2.0-beta.2.md)
 
 Ana dal geçmişindeki sürüm etiketi kontrolleri ve imzalı Windows derlemesini başlatır. İş akışı yalnızca taslak hazırlar. Canlı kanalı değiştirmeden önce karşılık gelen kaynak kodunu ve bildirimleri ekleyin, özetleri doğrulayın ve yayını onaylayın. Elle başlatılan çalıştırmalar yalnızca derleme dosyalarını üretir.
+
+Yeni sürüm yayımlandıktan sonra depo kökünde aşağıdaki komutları çalıştırın. Sürüm numarasını denetleyip güncel indirme bağlantılarını ve web sitesi verilerini birlikte commit edin.
+
+```sh
+node website/scripts/release.mjs
+node scripts/sync-download-links.mjs
+```

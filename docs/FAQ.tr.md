@@ -1,6 +1,6 @@
 # Sık sorulan sorular
 
-[English](FAQ.md) · [İndirmeler](https://github.com/HEYBIRTS/MultiHear/releases/tag/v0.1.0)
+[English](FAQ.md) · [İndirmeler](https://github.com/HEYBIRTS/MultiHear/releases/tag/v0.2.0-beta.4)
 
 ## Uyumluluk
 
@@ -20,7 +20,7 @@ Cihazın uyumlu Klasik Bluetooth A2DP kaynak desteği olmalıdır. Alım ve çal
 
 EXE dosyalarında Authenticode yayımcı imzası yoktur. SmartScreen, dosya özeti ve yayımcı sertifikası gibi itibar sinyallerini değerlendirir. Bilinmeyen itibar uyarı oluşturabilir. Windows veya kuruluş ilkesi çalıştırmayı engelleyebilir. Windows korumasını açık tutun. [Microsoft SmartScreen kılavuzu](https://learn.microsoft.com/tr-tr/windows/apps/package-and-deploy/smartscreen-reputation)
 
-Dosyayı [resmî sürümden](https://github.com/HEYBIRTS/MultiHear/releases/tag/v0.1.0) indirin. SHA-256 değerini [SHA256SUMS.txt](https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/SHA256SUMS.txt) içindeki ilgili satırla karşılaştırın. GitHub, Portable ve Setup dosya adlarında nokta kullanır. Sağlama listesinde boşluk içeren özgün dosya adları yer alır.
+Dosyayı [resmî sürümden](https://github.com/HEYBIRTS/MultiHear/releases/tag/v0.2.0-beta.4) indirin. SHA-256 değerini [SHA256SUMS.txt](https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.4/SHA256SUMS.txt) içindeki ilgili satırla karşılaştırın.
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath .\MultiHear.Setup.exe
@@ -38,4 +38,4 @@ Ana pencere kapandığında tepsi alıcısı çalışmaya devam eder. Sesi durdu
 
 ## Beta otomatik güncellenir mi?
 
-Yeni kurulumlar imzalı Beta akışını otomatik denetler. Otomatik indirme ve kurulum için ayrı onay gerekir. Kararlı akış yayımlanmadı. GitHub üzerinden gerçek bir yükseltme daha yeni imzalı bir betayı bekliyor. [İmzalı güncellemeler](updates.tr.md)
+Yeni kurulumlar imzalı Beta akışını otomatik denetler. Otomatik indirme ve kurulum için ayrı onay gerekir. Kararlı akış yayımlanmadı. Kurulu beta.2 sürümünden beta.3 sürümüne GitHub üzerinden yükseltme doğrulandı. [İmzalı güncellemeler](updates.tr.md)

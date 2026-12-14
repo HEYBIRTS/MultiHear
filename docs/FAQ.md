@@ -1,6 +1,6 @@
 # Frequently asked questions
 
-[Türkçe](FAQ.tr.md) · [Downloads](https://github.com/HEYBIRTS/MultiHear/releases/tag/v0.1.0)
+[Türkçe](FAQ.tr.md) · [Downloads](https://github.com/HEYBIRTS/MultiHear/releases/tag/v0.2.0-beta.4)
 
 ## Compatibility
 
@@ -20,7 +20,7 @@ A device needs compatible Bluetooth Classic A2DP source support. Windows owns th
 
 The EXEs lack Authenticode publisher signatures. SmartScreen uses reputation signals such as the file hash and publisher certificate. An unknown reputation can trigger a download or launch warning, and Windows or organization policy may block execution. Leave Windows protection enabled. [Microsoft SmartScreen guidance](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
 
-Download only from the [official release](https://github.com/HEYBIRTS/MultiHear/releases/tag/v0.1.0). Compare the hash with the matching row in [SHA256SUMS.txt](https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/SHA256SUMS.txt). GitHub uses dots in the Portable and Setup filenames. The checksum manifest uses the original filenames with spaces.
+Download only from the [official release](https://github.com/HEYBIRTS/MultiHear/releases/tag/v0.2.0-beta.4). Compare the hash with the matching row in [SHA256SUMS.txt](https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.4/SHA256SUMS.txt).
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath .\MultiHear.Setup.exe
@@ -38,4 +38,4 @@ Closing the main window leaves the tray receiver running. To stop receiving audi
 
 ## Will the beta update itself?
 
-New installs check the signed Beta feed. Automatic downloading and installation are separate opt-ins. The stable feed is unpublished. A real installed upgrade through GitHub awaits a newer signed beta. [Signed update design](updates.md)
+New installs check the signed Beta feed. Automatic downloading and installation are separate opt-ins. The stable feed is unpublished. An installed copy upgraded from beta.2 to beta.3 through GitHub. [Signed update design](updates.md)

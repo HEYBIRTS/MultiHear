@@ -119,7 +119,7 @@ export const copy = {
       ],
       [
         "How are updates verified?",
-        "New v0.1.0 installs default to Beta and check automatically. Downloads and installation are opt-in. Tauri verifies signed updates. A real installed GitHub upgrade awaits a newer release.",
+        "New installs default to Beta and check automatically. Downloads and installation are opt-in. Tauri verifies signed updates.",
       ],
     ],
     compat: "Compatibility notes",
@@ -246,7 +246,7 @@ export const copy = {
       ],
       [
         "Güncellemeler nasıl doğrulanır?",
-        "Yeni v0.1.0 kurulumları Beta kanalını otomatik denetler. İndirme ve kurulum isteğe bağlıdır. Tauri güncelleme imzasını doğrular. GitHub üzerinden gerçek yükseltme daha yeni bir sürümü bekliyor.",
+        "Yeni kurulumlar Beta kanalını otomatik denetler. İndirme ve kurulum isteğe bağlıdır. Tauri güncelleme imzasını doğrular.",
       ],
     ],
     compat: "Uyumluluk notları",

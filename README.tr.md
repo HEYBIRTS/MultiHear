@@ -5,13 +5,13 @@
 
 <p align="center"><strong>Birden fazla cihaz. Tek kulaklık.</strong></p>
 <p align="center">
-  <a href="https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.3/MultiHear.Setup.exe"><strong>Windows için indir</strong></a> ·
+  <a href="https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.4/MultiHear.Setup.exe"><strong>Windows için indir</strong></a> ·
   <a href="https://heybirts.github.io/MultiHear/tr/"><strong>Resmî web sitesi</strong></a> ·
   <a href="https://github.com/HEYBIRTS/MultiHear/releases">Tüm sürümler</a> ·
   <a href="README.md">English</a>
 </p>
 
-<p align="center"><a href="https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.3/MultiHear.Setup.exe"><img src="https://img.shields.io/badge/Windows%20için%20indir-Windows%20x64-40569a?style=for-the-badge" alt="Windows için indir"></a> <a href="https://heybirts.github.io/MultiHear/tr/"><img src="https://img.shields.io/badge/Resmî%20web%20sitesi-MultiHear-40569a?style=for-the-badge" alt="Resmî web sitesi"></a></p>
+<p align="center"><a href="https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.4/MultiHear.Setup.exe"><img src="https://img.shields.io/badge/Windows%20için%20indir-Windows%20x64-40569a?style=for-the-badge" alt="Windows için indir"></a> <a href="https://heybirts.github.io/MultiHear/tr/"><img src="https://img.shields.io/badge/Resmî%20web%20sitesi-MultiHear-40569a?style=for-the-badge" alt="Resmî web sitesi"></a></p>
 
 <p align="center">
   <a href="https://github.com/HEYBIRTS/MultiHear/releases"><img src="https://img.shields.io/github/v/release/HEYBIRTS/MultiHear?include_prereleases&filter=v%2A&sort=semver&color=40569a&labelColor=242936" alt="Yayımlanan sürüm"></a>
@@ -37,15 +37,15 @@ MultiHear, eşleştirilmiş telefonlardan Bluetooth medya sesi alır. Telefon ve
 
 ![Bluetooth kaynağı bağlı MultiHear geliştirme önizlemesi](website/public/media/tr-dark-overview-2160.webp)
 
-Görseller [geliştirme derlemesini](docs/release-notes/0.2.0-beta.2.md) gösterir. İndirme bağlantıları yayımlanan betaya gider. [15 saniyelik tanıtım](https://heybirts.github.io/MultiHear/media/multihear-trailer.mp4) · [GIF önizlemesi](docs/media/multihear-preview.gif)
+Görseller geliştirme sürümünden alınmıştır. İndirme bağlantıları yayımlanan betaya gider. [15 saniyelik tanıtım](https://heybirts.github.io/MultiHear/media/multihear-trailer.mp4) · [GIF önizlemesi](docs/media/multihear-preview.gif)
 
 ## Başlangıç
 
-1. Resmî [v0.1.0 Windows beta sürümünden](https://github.com/HEYBIRTS/MultiHear/releases/tag/v0.2.0-beta.3) **MultiHear Setup.exe** dosyasını indirip çalıştırın. [Taşınabilir EXE](https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.3/MultiHear.Portable.exe) ve [geleneksel NSIS yükleyicisi](https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.3/MultiHear_0.2.0-beta.3_x64-setup.exe) de sunulur.
+1. Resmî [Windows beta sürümünden](https://github.com/HEYBIRTS/MultiHear/releases/tag/v0.2.0-beta.4) **MultiHear.Setup.exe** dosyasını indirip çalıştırın. [Taşınabilir EXE](https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.4/MultiHear.Portable.exe) ve [geleneksel NSIS yükleyicisi](https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.4/MultiHear_0.2.0-beta.4_x64-setup.exe) de sunulur.
 2. **Windows Ayarları → Bluetooth ve cihazlar** üzerinden telefonunuzu eşleştirin. MultiHear’ı açın ve telefonun yanındaki **Bağlan** düğmesini seçin.
 3. Telefonda medya oynatın. Gerekirse telefonun ses çıkışı olarak bilgisayarı seçin. Bilgisayar sesini aynı Windows çıkışından oynatın.
 
-**Windows SmartScreen:** v0.1.0 EXE dosyalarında Authenticode imzası yoktur. Windows, bilinmeyen yayımcı veya itibar uyarısı gösterebilir. Dosyayı resmî sürümden indirin ve çalıştırmadan önce SHA-256 değerini karşılaştırın. Yönetilen bilgisayarlar uygulamayı engelleyebilir. Tauri güncelleme imzası güncelleme içeriğini doğrular. Windows yayımcı imzası ayrı bir doğrulamadır. [Doğrulama adımları](docs/FAQ.tr.md#windows-smartscreen-ve-sağlama-toplamları) · [Microsoft SmartScreen kılavuzu](https://learn.microsoft.com/tr-tr/windows/apps/package-and-deploy/smartscreen-reputation)
+**Windows SmartScreen:** Windows EXE dosyalarında Authenticode imzası yoktur. Windows, bilinmeyen yayımcı veya itibar uyarısı gösterebilir. Dosyayı resmî sürümden indirin ve çalıştırmadan önce SHA-256 değerini karşılaştırın. Yönetilen bilgisayarlar uygulamayı engelleyebilir. Tauri güncelleme imzası güncelleme içeriğini doğrular. Windows yayımcı imzası ayrı bir doğrulamadır. [Doğrulama adımları](docs/FAQ.tr.md#windows-smartscreen-ve-sağlama-toplamları) · [Microsoft SmartScreen kılavuzu](https://learn.microsoft.com/tr-tr/windows/apps/package-and-deploy/smartscreen-reputation)
 
 ## Neler yapabilirsiniz?
 
@@ -105,4 +105,4 @@ MultiHear, Microsoft’un sabitlenmiş yükleyicisi için dar kapsamlı GPLv3 7.
 [Marka kılavuzu](brand/multihear-brand-guidelines.md)
 
 
-Yayımlanmış v0.1.0 üretim güncelleme anahtarı beta.2 ile uyumludur. Yerel veya eski test derlemeniz güncellemeyi sunmazsa verileri korumak için MultiHear.Setup.exe ile bir defalık mevcut kurulum üzerine güncelleyin. Stable kanalı henüz yayımlanmadı.
+Yayımlanmış v0.1.0 üretim güncelleme anahtarı güncel sürümle uyumludur. Yerel veya eski test derlemeniz güncellemeyi sunmazsa verileri korumak için MultiHear.Setup.exe ile bir defalık mevcut kurulum üzerine güncelleyin. Stable kanalı henüz yayımlanmadı.
