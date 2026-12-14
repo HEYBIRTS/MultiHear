@@ -617,7 +617,7 @@ pub fn schedule(app: AppHandle) {
                 && settings.auto_install_updates
                 && prefs().auto_install_updates
             {
-                let _ = install_update(app.clone()).await;
+                let _ = install_update(app.clone(), None).await;
             }
             tokio::time::sleep(Duration::from_secs(CHECK_INTERVAL)).await;
         }
