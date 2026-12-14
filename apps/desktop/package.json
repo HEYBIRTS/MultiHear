@@ -1,6 +1,6 @@
 {
   "name": "multihear-desktop",
-  "version": "0.2.0-beta.2",
+  "version": "0.2.0-beta.3",
   "license": "GPL-3.0-only",
   "licenseException": "../../LICENSE-EXCEPTION.md",
   "repository": { "type": "git", "url": "git+https://github.com/HEYBIRTS/MultiHear.git" },

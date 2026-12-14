@@ -43,6 +43,11 @@ npm --prefix $desktop run tauri -- build --target x86_64-pc-windows-msvc --confi
 Remove-Item -LiteralPath $overlay
 
 $releaseBuild = Join-Path $root 'target/x86_64-pc-windows-msvc/release'
+$binary = [IO.File]::ReadAllBytes((Join-Path $releaseBuild 'multihear-desktop.exe'))
+$markers = [Text.Encoding]::UTF8.GetString($binary)
+if (!$markers.Contains('MultiHear.v1.') -or $markers.Contains('MultiHear.UpgradeQA') -or $markers.Contains('MultiHearUpgradeQA')) {
+    throw 'Refusing a production binary with incorrect profile or IPC markers. Use an isolated build directory.'
+}
 & (Join-Path $PSScriptRoot 'build-setup.ps1') -ReleaseDirectory $releaseBuild
 $name = "MultiHear_${version}_x64-setup.exe"
 foreach ($file in @($name, "$name.sig")) {
