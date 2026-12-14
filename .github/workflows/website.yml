@@ -13,7 +13,18 @@ concurrency:
   group: multihear-pages
   cancel-in-progress: true
 jobs:
+  refresh:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Refresh Pages from approved main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run website.yml --ref main --repo HEYBIRTS/MultiHear
   build:
+    if: github.event_name != 'release'
     runs-on: ubuntu-latest
     permissions:
       contents: read

@@ -5,13 +5,13 @@
 
 <p align="center"><strong>Multiple devices. One headset.</strong></p>
 <p align="center">
-  <a href="https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/MultiHear.Setup.exe"><strong>Download for Windows</strong></a> ·
+  <a href="https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.2/MultiHear.Setup.exe"><strong>Download for Windows</strong></a> ·
   <a href="https://heybirts.github.io/MultiHear/"><strong>Official website</strong></a> ·
   <a href="https://github.com/HEYBIRTS/MultiHear/releases">All releases</a> ·
   <a href="README.tr.md">Türkçe</a>
 </p>
 
-<p align="center"><a href="https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/MultiHear.Setup.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows-Windows%20x64-40569a?style=for-the-badge" alt="Download for Windows"></a> <a href="https://heybirts.github.io/MultiHear/"><img src="https://img.shields.io/badge/Official%20website-MultiHear-40569a?style=for-the-badge" alt="Official website"></a></p>
+<p align="center"><a href="https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.2/MultiHear.Setup.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows-Windows%20x64-40569a?style=for-the-badge" alt="Download for Windows"></a> <a href="https://heybirts.github.io/MultiHear/"><img src="https://img.shields.io/badge/Official%20website-MultiHear-40569a?style=for-the-badge" alt="Official website"></a></p>
 
 <p align="center">
   <a href="https://github.com/HEYBIRTS/MultiHear/releases"><img src="https://img.shields.io/github/v/release/HEYBIRTS/MultiHear?include_prereleases&filter=v%2A&sort=semver&color=40569a&labelColor=242936" alt="Published version"></a>
@@ -41,11 +41,11 @@ Screenshots show the [development build](docs/release-notes/0.2.0-beta.2.md). Do
 
 ## Get started
 
-1. Download and run **MultiHear Setup.exe** from the official [v0.1.0 Windows beta](https://github.com/HEYBIRTS/MultiHear/releases/tag/v0.1.0). A [portable EXE](https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/MultiHear.Portable.exe) and a [traditional NSIS installer](https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/MultiHear_0.1.0_x64-setup.exe) are also available.
+1. Download and run **MultiHear Setup.exe** from the official [v0.1.0 Windows beta](https://github.com/HEYBIRTS/MultiHear/releases/tag/v0.2.0-beta.2). A [portable EXE](https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.2/MultiHear.Portable.exe) and a [traditional NSIS installer](https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.2/MultiHear_0.2.0-beta.2_x64-setup.exe) are also available.
 2. Pair your phone in **Windows Settings → Bluetooth & devices**. Open MultiHear and choose **Connect** next to your phone.
 3. Play media on the phone and select this PC as the phone’s audio output if prompted. Play PC audio through the same Windows output.
 
-**Windows SmartScreen:** v0.1.0 EXEs are Authenticode-unsigned. Windows may show an unknown publisher or a reputation warning. Download from the official release and compare SHA-256 before running. Managed PCs may block the program. Tauri’s updater signature authenticates update bytes. Windows Authenticode is a separate publisher signature. [Verification instructions](docs/FAQ.md#windows-smartscreen-and-checksums) · [Microsoft SmartScreen guidance](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
+**Windows SmartScreen:** Windows EXEs are Authenticode-unsigned. Windows may show an unknown publisher or a reputation warning. Download from the official release and compare SHA-256 before running. Managed PCs may block the program. Tauri’s updater signature authenticates update bytes. Windows Authenticode is a separate publisher signature. [Verification instructions](docs/FAQ.md#windows-smartscreen-and-checksums) · [Microsoft SmartScreen guidance](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
 
 ## What you can do
 
@@ -103,3 +103,6 @@ Binaries are written under `target/x86_64-pc-windows-msvc/release`. See [contrib
 MultiHear is **GPL-3.0-only** with a narrow GPLv3 section 7 permission for the pinned Microsoft loader. Commercial redistribution remains allowed under the applicable terms. Covered distributions must provide corresponding source. [License](LICENSE) · [Loader permission](LICENSE-EXCEPTION.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Security](SECURITY.md)
 
 [Brand guidelines](brand/multihear-brand-guidelines.md)
+
+
+The published v0.1.0 production update key is compatible with beta.2. If a local or older test build does not offer the update, run MultiHear.Setup.exe once over the existing installation to preserve data. The stable channel remains unpublished.

@@ -15,8 +15,21 @@ permissions:
   contents: read
 
 jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    outputs:
+      existing: ${{ steps.release.outputs.existing }}
+    steps:
+      - id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=false
+          if [[ "$GITHUB_REF_TYPE" == tag ]] && gh release view "$GITHUB_REF_NAME" --repo HEYBIRTS/MultiHear >/dev/null 2>&1; then existing=true; fi
+          echo "existing=$existing" >> "$GITHUB_OUTPUT"
   package:
-    if: github.repository == 'HEYBIRTS/MultiHear' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    needs: preflight
+    if: needs.preflight.outputs.existing != 'true' && github.repository == 'HEYBIRTS/MultiHear' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: windows-2025
     environment: release-signing
     steps:

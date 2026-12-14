@@ -20,7 +20,7 @@ export const copy = {
     previewLabel: "THE WINDOWS APP",
     previewTitle: "See what’s connected.",
     previewBody:
-      "Explore real screens from the local development build. Downloads use the published release.",
+      "Explore real screens from the local development build. Downloads use the published release. If an older test build cannot update, run Setup once over the existing installation.",
     panels: [
       "Bluetooth sources",
       "Trusted devices",
@@ -147,7 +147,7 @@ export const copy = {
     previewLabel: "WINDOWS UYGULAMASI",
     previewTitle: "Nelerin bağlandığını görün.",
     previewBody:
-      "Yerel geliştirme derlemesinin gerçek ekranlarını inceleyin. İndirme bağlantısı yayımlanan sürüme aittir.",
+      "Yerel geliştirme derlemesinin gerçek ekranlarını inceleyin. İndirme bağlantısı yayımlanan sürüme aittir. Eski test derlemesi güncellenmezse Setup ile bir kez mevcut kurulum üzerine yükleyin.",
     panels: [
       "Bluetooth kaynakları",
       "Güvenilen cihazlar",
