@@ -3,6 +3,7 @@ using System;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Media.Imaging;
 
 namespace MultiHearSetup
 {
@@ -10,6 +11,20 @@ namespace MultiHearSetup
     {
         internal static readonly DependencyProperty PhaseProperty = DependencyProperty.Register(
             "Phase", typeof(double), typeof(SetupArt), new FrameworkPropertyMetadata(1.0, FrameworkPropertyMetadataOptions.AffectsRender));
+        static readonly BitmapSource BrandIcon = LoadBrandIcon();
+
+        static BitmapSource LoadBrandIcon()
+        {
+            using (var stream = typeof(SetupArt).Assembly.GetManifestResourceStream("MultiHear.Icon.png"))
+            {
+                var image = BitmapFrame.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
+                image.Freeze();
+                return image;
+            }
+        }
+
+        internal static ImageSource IconSource { get { return BrandIcon; } }
+
         readonly string scene;
         readonly Color fore, pane, accent;
 
@@ -97,8 +112,7 @@ namespace MultiHearSetup
                 Stroke(dc, "M98,147 C167,205 381,184 455,89 C483,35 351,19 238,55 C136,88 112,149 161,161", false);
                 dc.PushTransform(new TranslateTransform(0, (1 - phase) * 20));
                 Panel(dc, 215, 34, 130, 130, 34);
-                dc.DrawRoundedRectangle(Brush(accent, 210), null, new Rect(227, 46, 106, 106), 26, 26);
-                dc.DrawGeometry(null, Line(Colors.White, 230, 4), Path("M255,92 V106 M268,84 V114 M280,75 V123 M292,86 V111 M305,93 V105"));
+                dc.DrawImage(BrandIcon, new Rect(227, 46, 106, 106));
                 dc.Pop();
             }
             dc.Pop();

@@ -49,6 +49,7 @@ $compilerArgs = @(
     "/reference:$(Join-Path $wpf 'PresentationFramework.dll')",
     "/resource:$installer,MultiHear.Nsis.exe",
     "/resource:$maintenance,MultiHear.Cleanup.gz",
+    "/resource:$(Join-Path $root 'brand/png/256.png'),MultiHear.Icon.png",
     "/resource:$(Join-Path $source 'fonts/Inter-Regular.ttf'),Inter-Regular.ttf",
     "/resource:$(Join-Path $source 'fonts/Inter-SemiBold.ttf'),Inter-SemiBold.ttf",
     "/resource:$(Join-Path $source 'fonts/LICENSE.txt'),Inter-OFL.txt",

@@ -39,6 +39,7 @@ namespace MultiHearSetup
             try { inter = backend.LoadFonts(); }
             catch (Exception) { inter = new FontFamily("Segoe UI"); }
             FontFamily = inter;
+            Icon = SetupArt.IconSource;
             WindowStyle = WindowStyle.None;
             AllowsTransparency = true;
             Background = Brushes.Transparent;
@@ -78,10 +79,10 @@ namespace MultiHearSetup
         {
             Title = T("title");
             background = dark ? C("#17191C") : C("#F6F7F9");
-            ink = dark ? C("#F1F4F9") : C("#172132");
-            muted = dark ? C("#B5C0D1") : C("#4B596E");
-            surface = dark ? C("#303642") : C("#E3E9F2");
-            accent = dark ? C("#A6C8FF") : C("#285AB1");
+            ink = dark ? C("#F5F6F7") : C("#17191C");
+            muted = dark ? C("#BFC4CB") : C("#555D67");
+            surface = dark ? C("#32353A") : C("#E4E7EB");
+            accent = dark ? C("#D5D9DF") : C("#3B434D");
             if (SystemParameters.HighContrast)
             {
                 background = SystemColors.WindowColor;
@@ -352,7 +353,7 @@ namespace MultiHearSetup
         {
             var button = new Button { Content = caption, Padding = new Thickness(17, 8, 17, 8),
                 MinHeight = 35, Margin = new Thickness(4), FontWeight = primary ? FontWeights.SemiBold : FontWeights.Normal,
-                Foreground = B(primary ? (dark ? C("#101D31") : Colors.White) : ink),
+                Foreground = B(primary ? (dark ? C("#111214") : Colors.White) : ink),
                 Background = B(primary ? accent : surface), BorderThickness = new Thickness(1),
                 BorderBrush = B(primary ? accent : BBlend(surface, ink)), Cursor = Cursors.Hand };
             if (SystemParameters.HighContrast) button.Foreground = B(primary ? SystemColors.HighlightTextColor : ink);
