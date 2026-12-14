@@ -175,8 +175,8 @@ main:hover, main:focus-within { scrollbar-color: var(--rule) transparent; }
 .introduction .intro-actions .primary:hover:not(:disabled) { background: light-dark(#345988, #deebff); }
 .introduction .intro-actions .primary svg { color: inherit; }
 .intro-actions .intro-secondary { background: transparent; border-color: transparent; box-shadow: none; }
-.update-dialog { width: min(530px, calc(100% - 42px)); max-height: calc(100% - 42px); padding: 23px; color: var(--ink); background: var(--raised); border: 1px solid var(--highlight); border-radius: 24px; box-shadow: 0 22px 68px #0005; animation: popup-in 250ms var(--spring) both; }
-.update-dialog::backdrop { background: #10101063; }
+.update-dialog { width: min(530px, calc(100% - 42px)); max-height: calc(100% - 42px); padding: 23px; color: var(--ink); background: light-dark(#f8f8f8, #202020); border: 1px solid var(--highlight); border-radius: 24px; box-shadow: 0 22px 68px #0005; animation: popup-in 250ms var(--spring) both; }
+.update-dialog::backdrop { background: #0009; }
 .update-intro { display: flex; align-items: center; gap: 12px; }
 .update-intro img { width: 56px; height: 56px; }
 .update-intro h2 { overflow-wrap: anywhere; letter-spacing: -.025em; }

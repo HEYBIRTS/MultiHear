@@ -1,6 +1,14 @@
 # Changelog / Değişiklik günlüğü
 
-## v0.2.0-beta.2 · Candidate / Aday
+## v0.2.0-beta.4
+
+[Readable update dialog / Okunaklı güncelleme penceresi](docs/release-notes/0.2.0-beta.4.md)
+
+## v0.2.0-beta.3
+
+[Production profile and IPC fix / Üretim profili ve IPC düzeltmesi](docs/release-notes/0.2.0-beta.3.md)
+
+## v0.2.0-beta.2 · Withdrawn / Geri çekildi
 
 [Brand, audio settings and signed updater / Marka, ses ayarları ve imzalı güncelleyici](docs/release-notes/0.2.0-beta.2.md)
 

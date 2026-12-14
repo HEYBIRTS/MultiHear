@@ -60,7 +60,7 @@
   </div>
 </section>
 
-<dialog class="update-dialog" data-glass="lens" bind:this={modal} onclose={() => confirmInstall(false)} aria-labelledby="update-dialog-title">
+<dialog class="update-dialog" bind:this={modal} onclose={() => confirmInstall(false)} aria-labelledby="update-dialog-title">
   <header class="update-intro">
     <img src="/multihear.svg" alt="" />
     <div><h2 id="update-dialog-title">{update.release?.title || t('softwareUpdate')}</h2>
