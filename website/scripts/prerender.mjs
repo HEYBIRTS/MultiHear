@@ -7,12 +7,12 @@ const copy = {
   en: [
     "MultiHear — Multiple devices. One headset.",
     "Listen to Bluetooth media from paired phones alongside PC audio through the same Windows headphones.",
-    "multihear-social.png",
+    "multihear-brand-2026-en.png",
   ],
   tr: [
     "MultiHear — Birden fazla cihaz. Tek kulaklık.",
     "Eşleştirilmiş telefonlarınızdan Bluetooth medya sesini bilgisayar sesiyle aynı Windows kulaklığında dinleyin.",
-    "multihear-social-tr.png",
+    "multihear-brand-2026-tr.png",
   ],
 };
 for (const lang of ["en", "tr"]) {
@@ -26,6 +26,7 @@ for (const lang of ["en", "tr"]) {
     operatingSystem: "Windows",
     url: canonical,
     inLanguage: lang,
+    image: home + "media/" + image,
     description,
     offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
   });
@@ -33,8 +34,8 @@ for (const lang of ["en", "tr"]) {
     `<meta name="description" content="${description}">`,
     `<link rel="canonical" href="${canonical}">`,
     `<link rel="alternate" hreflang="en" href="${home}"><link rel="alternate" hreflang="tr" href="${home}tr/"><link rel="alternate" hreflang="x-default" href="${home}">`,
-    `<meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}"><meta property="og:locale" content="${lang === "tr" ? "tr_TR" : "en_US"}"><meta property="og:image" content="${home}media/${image}"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">`,
-    `<meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${data}</script>`,
+    `<meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}"><meta property="og:locale" content="${lang === "tr" ? "tr_TR" : "en_US"}"><meta property="og:image" content="${home}media/${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`,
+    `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${home}media/${image}"><script type="application/ld+json">${data}</script>`,
   ].join("\n");
   const page = renderPage(lang);
   const html = template

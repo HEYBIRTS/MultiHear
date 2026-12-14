@@ -1,8 +1,8 @@
-<p align="center"><a href="https://heybirts.github.io/MultiHear/"><img src="website/public/media/multihear-social.png" width="1280" alt="MultiHear — Multiple devices. One headset."></a></p>
+<p align="center"><a href="https://heybirts.github.io/MultiHear/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/svg/multihear-logo-dark.svg">
+  <img src="brand/svg/multihear-logo-light.svg" width="390" alt="MultiHear">
+</picture></a></p>
 
-<p align="center"><img src="apps/desktop/public/multihear.svg" width="80" height="80" alt="MultiHear"></p>
-
-<h1 align="center">MultiHear</h1>
 <p align="center"><strong>Multiple devices. One headset.</strong></p>
 <p align="center">
   <a href="https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/MultiHear.Setup.exe"><strong>Download for Windows</strong></a> ·
@@ -35,7 +35,9 @@ The downloads badge sums downloads of every attached asset across all GitHub rel
 
 MultiHear receives Bluetooth media from your paired phones so you can listen to it alongside PC audio through the Windows output you already use.
 
-![MultiHear’s Windows overview with two connected sample phones and a wired playback output](website/public/media/en-dark-overview-2160.webp)
+![MultiHear development preview with a connected Bluetooth source](website/public/media/en-dark-overview-2160.webp)
+
+Screenshots show the [development build](docs/release-notes/0.2.0-beta.2.md). Downloads point to the public beta. [Watch the 15-second trailer](https://heybirts.github.io/MultiHear/media/multihear-trailer.mp4) · [GIF preview](docs/media/multihear-preview.gif)
 
 ## Get started
 
@@ -99,3 +101,5 @@ Binaries are written under `target/x86_64-pc-windows-msvc/release`. See [contrib
 </details>
 
 MultiHear is **GPL-3.0-only** with a narrow GPLv3 section 7 permission for the pinned Microsoft loader. Commercial redistribution remains allowed under the applicable terms. Covered distributions must provide corresponding source. [License](LICENSE) · [Loader permission](LICENSE-EXCEPTION.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Security](SECURITY.md)
+
+[Brand guidelines](brand/multihear-brand-guidelines.md)

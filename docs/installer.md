@@ -25,3 +25,7 @@ npm --prefix apps/desktop run tauri -- build --target x86_64-pc-windows-msvc -- 
 ```
 
 The Windows .NET Framework compiler builds the wrapper with embedded Inter Regular and SemiBold from the upstream 4.1 release. The font license is in `apps/setup/fonts/LICENSE.txt` and included in the setup resources. The signed-release workflow embeds the same NSIS package it passes to the updater manifest. Sign the standalone wrapper separately if Authenticode is approved. [Inter 4.1 and license](https://github.com/rsms/inter/releases/tag/v4.1) · [Updater packaging](updates.md)
+
+## 0.2.0-beta.2
+
+[Installed and portable updates, recovery and limitations / Kurulu ve taşınabilir sürümlerin güncellenmesi, kurtarma ve sınırlamalar](release-notes/0.2.0-beta.2.md)

@@ -14,3 +14,9 @@ Uygulama bildirim dosyasının ayrık imzasını ve NSIS yükleyicisinin sürüm
 Yetkili bakımcılar korumalı `release-signing` ortamında üretim anahtarını ve şifresini kullanır. Özel anahtar kaynak veya sürüm eklerine konmaz. İmzalı EXE ile eşleşen kaynak ve bildirimler sürüm etiketi altında yayımlanır. Kanal etiketine yalnızca aynı derlemeden gelen `latest.json` ve `latest.json.sig` çifti yüklenir. [İngilizce teknik ayrıntılar](updates.md) · [GitHub sürümleri](https://github.com/HEYBIRTS/MultiHear/releases)
 
 Gerçek GitHub yükseltmesi ancak daha yeni bir imzalı sürüm uygulama tarafından indirilip kurulduktan sonra doğrulanmış sayılır.
+
+## 0.2.0-beta.2
+
+[Installed and portable updates, recovery and limitations / Kurulu ve taşınabilir sürümlerin güncellenmesi, kurtarma ve sınırlamalar](release-notes/0.2.0-beta.2.md)
+
+Ana dal geçmişindeki sürüm etiketi kontrolleri ve imzalı Windows derlemesini başlatır. İş akışı yalnızca taslak hazırlar. Canlı kanalı değiştirmeden önce karşılık gelen kaynak kodunu ve bildirimleri ekleyin, özetleri doğrulayın ve yayını onaylayın. Elle başlatılan çalıştırmalar yalnızca derleme dosyalarını üretir.

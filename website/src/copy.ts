@@ -20,7 +20,7 @@ export const copy = {
     previewLabel: "THE WINDOWS APP",
     previewTitle: "See what’s connected.",
     previewBody:
-      "Explore real MultiHear views with sample device names. These controls preview the interface.",
+      "Explore real screens from the local development build. Downloads use the published release.",
     panels: [
       "Bluetooth sources",
       "Trusted devices",
@@ -28,7 +28,7 @@ export const copy = {
       "About & updates",
     ],
     details: [
-      "Both sample phones are connected. Windows plays incoming audio through its current output.",
+      "The overview shows a connected Bluetooth source and the Windows default output.",
       "Trust a paired device and allow it to reconnect when it becomes available.",
       "Start in the tray and choose whether the window stays ready in the background.",
       "See the installed version, update status, and source repository.",
@@ -147,7 +147,7 @@ export const copy = {
     previewLabel: "WINDOWS UYGULAMASI",
     previewTitle: "Nelerin bağlandığını görün.",
     previewBody:
-      "Örnek cihaz adlarıyla gerçek MultiHear ekranlarını inceleyin. Bu kontroller arayüzü önizler.",
+      "Yerel geliştirme derlemesinin gerçek ekranlarını inceleyin. İndirme bağlantısı yayımlanan sürüme aittir.",
     panels: [
       "Bluetooth kaynakları",
       "Güvenilen cihazlar",
@@ -155,7 +155,7 @@ export const copy = {
       "Hakkında ve güncellemeler",
     ],
     details: [
-      "İki örnek telefon bağlı. Windows gelen sesi geçerli ses çıkışından çalar.",
+      "Yerel geliştirme derlemesinde bağlı bir Bluetooth kaynağı.",
       "Eşleştirilmiş cihaza güvenerek kullanılabilir olduğunda yeniden bağlanmasına izin verin.",
       "Tepside başlatın ve pencerenin arka planda hazır kalıp kalmayacağını seçin.",
       "Kurulu sürümü, güncelleme durumunu ve kaynak kod deposunu görün.",

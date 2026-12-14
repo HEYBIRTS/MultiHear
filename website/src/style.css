@@ -1382,3 +1382,22 @@ footer .wordmark {
     animation: none;
   }
 }
+
+/* Vector lockups follow the resolved site theme. */
+.wordmark .brand-lockup {
+  width: 126px;
+  height: auto;
+}
+.wordmark .brand-lockup-graphite,
+.site[data-theme="light"] .wordmark .brand-lockup-silver {
+  display: none;
+}
+.site[data-theme="light"] .wordmark .brand-lockup-graphite {
+  display: block;
+}
+@media (max-width: 480px) {
+  .navigation .wordmark .brand-lockup {
+    width: 100px;
+    height: auto;
+  }
+}

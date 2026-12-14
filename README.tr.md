@@ -1,8 +1,8 @@
-<p align="center"><a href="https://heybirts.github.io/MultiHear/tr/"><img src="website/public/media/multihear-social-tr.png" width="1280" alt="MultiHear — Birden fazla cihaz. Tek kulaklık."></a></p>
+<p align="center"><a href="https://heybirts.github.io/MultiHear/tr/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/svg/multihear-logo-dark.svg">
+  <img src="brand/svg/multihear-logo-light.svg" width="390" alt="MultiHear">
+</picture></a></p>
 
-<p align="center"><img src="apps/desktop/public/multihear.svg" width="80" height="80" alt="MultiHear"></p>
-
-<h1 align="center">MultiHear</h1>
 <p align="center"><strong>Birden fazla cihaz. Tek kulaklık.</strong></p>
 <p align="center">
   <a href="https://github.com/HEYBIRTS/MultiHear/releases/download/v0.1.0/MultiHear.Setup.exe"><strong>Windows için indir</strong></a> ·
@@ -35,7 +35,9 @@
 
 MultiHear, eşleştirilmiş telefonlardan Bluetooth medya sesi alır. Telefon ve bilgisayar sesini zaten kullandığınız Windows ses çıkışından birlikte dinleyebilirsiniz.
 
-![İki bağlı örnek telefon ve kablolu ses çıkışıyla MultiHear Windows genel bakışı](website/public/media/tr-dark-overview-2160.webp)
+![Bluetooth kaynağı bağlı MultiHear geliştirme önizlemesi](website/public/media/tr-dark-overview-2160.webp)
+
+Görseller [geliştirme derlemesini](docs/release-notes/0.2.0-beta.2.md) gösterir. İndirme bağlantıları yayımlanan betaya gider. [15 saniyelik tanıtım](https://heybirts.github.io/MultiHear/media/multihear-trailer.mp4) · [GIF önizlemesi](docs/media/multihear-preview.gif)
 
 ## Başlangıç
 
@@ -99,3 +101,5 @@ npm --prefix apps/desktop run tauri -- build --target x86_64-pc-windows-msvc -- 
 </details>
 
 MultiHear, Microsoft’un sabitlenmiş yükleyicisi için dar kapsamlı GPLv3 7. madde izniyle **yalnız GNU GPLv3** kapsamında sunulur. Ticari dağıtım geçerli lisans koşullarıyla mümkündür. Kapsanan dağıtımlarda karşılık gelen kaynak sağlanmalıdır. [Lisans](LICENSE) · [Yükleyici izni](LICENSE-EXCEPTION.md) · [Üçüncü taraf bildirimleri](THIRD-PARTY-NOTICES.md) · [Güvenlik](SECURITY.md)
+
+[Marka kılavuzu](brand/multihear-brand-guidelines.md)

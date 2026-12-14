@@ -24,3 +24,9 @@ The first public GitHub release is v0.1.0 Beta. Its signed build seeds Beta for 
 5. Validate the first real hosted update from a previous configured build on an isolated Windows installation. Verify application restart, settings and trust retention, audio deferral, and rejection of modified or older artifacts.
 
 The local signing fixture uses a disposable key and remains outside the release package. Pinning a new production key requires a plan for users whose installed builds still trust the previous key. [GitHub releases](https://github.com/HEYBIRTS/MultiHear/releases)
+
+## 0.2.0-beta.2
+
+[Installed and portable updates, recovery and limitations / Kurulu ve taşınabilir sürümlerin güncellenmesi, kurtarma ve sınırlamalar](release-notes/0.2.0-beta.2.md)
+
+A version tag on a main-line commit triggers checks and a signed Windows build. The job prepares a draft only. Attach corresponding source and notices, verify checksums, and approve publication before changing either live channel. Manual runs produce artifacts only.

@@ -258,13 +258,21 @@
 <div class="site" data-theme={siteTheme}>
   <a class="skip" href="#content">{t.skip}</a>
   <header class="navigation">
-    <a class="wordmark" href="#overview"
+    <a class="wordmark" href="#overview" aria-label="MultiHear"
       ><img
-        src={media("multihear.svg")}
+        class="brand-lockup brand-lockup-silver"
+        src={media("multihear-logo-dark.svg")}
         alt=""
-        width="31"
-        height="31"
-      />MultiHear</a
+        width="126"
+        height="17"
+      />
+      <img
+        class="brand-lockup brand-lockup-graphite"
+        src={media("multihear-logo-light.svg")}
+        alt=""
+        width="126"
+        height="17"
+      /></a
     >
     <nav aria-label={lang === "tr" ? "Ana gezinme" : "Main navigation"}>
       {#each sections as id, i}<a href={"#" + id}>{t.nav[i]}</a>{/each}
@@ -630,6 +638,9 @@
                 >{/each}
             </div>
             <p>{t.setupDetails[installer]}</p>
+            <a class="text-link" href={media("multihear-trailer.mp4")}
+              >{lang === "tr" ? "15 saniyelik tanıtım" : "15-second trailer"} ↗</a
+            >
             <a class="text-link" href={media("setup-motion.mp4")}>{t.film} ↗</a>
           </div>
           <figure class="installer-shot" class:manual={installerManual}>
@@ -788,13 +799,21 @@
   </main>
   <footer>
     <div class="wrap footer-inner">
-      <a class="wordmark" href="#overview"
+      <a class="wordmark" href="#overview" aria-label="MultiHear"
         ><img
-          src={media("multihear.svg")}
-          width="27"
-          height="27"
+          class="brand-lockup brand-lockup-silver"
+          src={media("multihear-logo-dark.svg")}
           alt=""
-        />MultiHear</a
+          width="126"
+          height="17"
+        />
+        <img
+          class="brand-lockup brand-lockup-graphite"
+          src={media("multihear-logo-light.svg")}
+          alt=""
+          width="126"
+          height="17"
+        /></a
       >
       <div>
         {#each ["", "/releases", "/issues", "/discussions"] as path, i}<a

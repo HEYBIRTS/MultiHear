@@ -7,21 +7,38 @@ try {
   const response = await fetch(endpoint, { signal: AbortSignal.timeout(7000) });
   if (!response.ok) throw new Error("HTTP " + response.status);
   const list = await response.json();
-  const validAsset = (asset) =>
+  const validAsset = (asset, tag) =>
     typeof asset?.browser_download_url === "string" &&
-    asset.browser_download_url.startsWith(
-      "https://github.com/HEYBIRTS/MultiHear/releases/download/",
-    );
+    asset.state === "uploaded" &&
+    Number.isSafeInteger(asset.size) &&
+    asset.size > 0 &&
+    /^[A-Za-z0-9._-]+$/.test(asset.name) &&
+    asset.browser_download_url ===
+      "https://github.com/HEYBIRTS/MultiHear/releases/download/" +
+        tag +
+        "/" +
+        asset.name;
   const releases = list
     .filter(
       (r) =>
         !r.draft &&
         /^v\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(r.tag_name) &&
+        (r.prerelease || !r.tag_name.includes("-")) &&
         r.assets.some(
-          (a) => validAsset(a) && /^MultiHear[ .]Setup\.exe$/i.test(a.name),
+          (a) =>
+            validAsset(a, r.tag_name) &&
+            /^MultiHear[ .]Setup\.exe$/i.test(a.name),
         ),
     )
-    .sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
+    .sort((a, b) => {
+      const [av, ap] = a.tag_name.slice(1).split("-", 2);
+      const [bv, bp] = b.tag_name.slice(1).split("-", 2);
+      return (
+        bv.localeCompare(av, "en", { numeric: true }) ||
+        Number(!bp) - Number(!ap) ||
+        (bp || "").localeCompare(ap || "", "en", { numeric: true })
+      );
+    });
   if (!releases.length) throw new Error("No public product releases");
   const pick = (r) =>
     r
@@ -30,11 +47,13 @@ try {
           beta: r.prerelease,
           url:
             "https://github.com/HEYBIRTS/MultiHear/releases/tag/" + r.tag_name,
-          assets: r.assets.filter(validAsset).map((a) => ({
-            name: a.name,
-            url: a.browser_download_url,
-            bytes: a.size,
-          })),
+          assets: r.assets
+            .filter((a) => validAsset(a, r.tag_name))
+            .map((a) => ({
+              name: a.name,
+              url: a.browser_download_url,
+              bytes: a.size,
+            })),
         }
       : null;
   const result = {
