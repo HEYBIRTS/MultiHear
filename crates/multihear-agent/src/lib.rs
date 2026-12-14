@@ -89,7 +89,7 @@ async fn serve() -> io::Result<()> {
                                 }
                             }
                             let snapshot = updates.borrow().clone();
-                            Response::Snapshot { snapshot }
+                            Response::Snapshot { snapshot: Box::new(snapshot) }
                         },
                         Request::Action { action } => match manager.action(action).await {
                             Ok(()) => Response::Accepted,

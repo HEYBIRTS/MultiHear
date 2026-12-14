@@ -2153,7 +2153,7 @@ dependencies = [
 
 [[package]]
 name = "multihear-agent"
-version = "0.1.0"
+version = "0.2.0-beta.2"
 dependencies = [
  "multihear-core",
  "multihear-ipc",
@@ -2162,16 +2162,17 @@ dependencies = [
 
 [[package]]
 name = "multihear-audio"
-version = "0.1.0"
+version = "0.2.0-beta.2"
 dependencies = [
  "windows",
  "windows-collections",
  "windows-core",
+ "winreg",
 ]
 
 [[package]]
 name = "multihear-cli"
-version = "0.1.0"
+version = "0.2.0-beta.2"
 dependencies = [
  "multihear-audio",
  "multihear-core",
@@ -2181,7 +2182,7 @@ dependencies = [
 
 [[package]]
 name = "multihear-config"
-version = "0.1.0"
+version = "0.2.0-beta.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -2190,7 +2191,7 @@ dependencies = [
 
 [[package]]
 name = "multihear-core"
-version = "0.1.0"
+version = "0.2.0-beta.2"
 dependencies = [
  "getrandom 0.4.3",
  "multihear-audio",
@@ -2202,11 +2203,12 @@ dependencies = [
 
 [[package]]
 name = "multihear-desktop"
-version = "0.1.0"
+version = "0.2.0-beta.2"
 dependencies = [
  "base64 0.23.1",
  "minisign-verify",
  "multihear-agent",
+ "multihear-audio",
  "multihear-config",
  "multihear-core",
  "multihear-ipc",
@@ -2227,7 +2229,7 @@ dependencies = [
 
 [[package]]
 name = "multihear-ipc"
-version = "0.1.0"
+version = "0.2.0-beta.2"
 dependencies = [
  "multihear-core",
  "serde",

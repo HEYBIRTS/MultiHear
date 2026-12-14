@@ -69,6 +69,7 @@ pub fn ensure_agent(app: &AppHandle) {
         let mut launch = true;
         let mut epoch = String::new();
         let mut revision = 0;
+        let mut route = None;
         while !QUITTING.load(SeqCst) {
             match crate::agent::send(
                 Request::Snapshot {
@@ -81,6 +82,15 @@ pub fn ensure_agent(app: &AppHandle) {
             {
                 Ok(multihear_ipc::Response::Snapshot { snapshot }) => {
                     launch = false;
+                    let next = (
+                        crate::routing::phones(&snapshot),
+                        snapshot.render_endpoints.clone(),
+                    );
+                    if route.as_ref() != Some(&next) && next.1.is_some() {
+                        let ok = crate::routing::restore(next.0.clone()).await;
+                        let _ = app.emit("multihear-route-error", !ok);
+                        route = Some(next);
+                    }
                     epoch = snapshot.epoch;
                     revision = snapshot.revision;
                     crate::tray::set_connections(&app, snapshot.connected);
@@ -95,6 +105,7 @@ pub fn ensure_agent(app: &AppHandle) {
 }
 
 pub fn quit(app: &AppHandle) {
+    crate::microphone::stop();
     if QUITTING.swap(true, SeqCst) {
         return;
     }

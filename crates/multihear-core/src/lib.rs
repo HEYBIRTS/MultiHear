@@ -57,6 +57,14 @@ pub struct RenderEndpoint {
 
 #[derive(Clone, Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct CaptureInventory {
+    pub default_id: Option<String>,
+    pub endpoints: Option<Vec<RenderEndpoint>>,
+    pub error: Option<Failure>,
+}
+
+#[derive(Clone, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Snapshot {
     pub epoch: String,
     pub revision: u64,
@@ -68,6 +76,8 @@ pub struct Snapshot {
     pub default_output_id: Option<String>,
     #[serde(default)]
     pub render_endpoints: Option<Vec<RenderEndpoint>>,
+    #[serde(default)]
+    pub audio_input: Option<Box<CaptureInventory>>,
     pub discovery_error: Option<Failure>,
     pub output_error: Option<Failure>,
     pub diagnostics: Vec<Diagnostic>,

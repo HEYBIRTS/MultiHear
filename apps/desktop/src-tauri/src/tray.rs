@@ -75,11 +75,9 @@ pub fn set_update_available(app: &AppHandle, available: bool) {
 }
 
 pub fn setup(app: &AppHandle) -> tauri::Result<()> {
-    let Some(icon) = app.default_window_icon() else {
-        return Ok(());
-    };
+    let icon = tauri::image::Image::new(include_bytes!("../icons/tray.rgba"), 32, 32);
     TrayIconBuilder::with_id("main")
-        .icon(icon.clone())
+        .icon(icon)
         .tooltip("MultiHear")
         .menu(&menu(app, native_language(), "MultiHear")?)
         .show_menu_on_left_click(false)

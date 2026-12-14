@@ -39,8 +39,8 @@ pub enum VisualQuality {
 #[derive(Clone, Copy, Default, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub enum UpdateChannel {
-    #[default]
     Stable,
+    #[default]
     Beta,
 }
 
@@ -65,6 +65,7 @@ pub struct Preferences {
     pub battery_saver: bool,
     pub close_to_tray: bool,
     pub preferred_output_id: Option<String>,
+    pub preferred_input_id: Option<String>,
     pub fallback_output_id: Option<String>,
     pub auto_check_updates: bool,
     pub auto_download_updates: bool,
@@ -90,15 +91,12 @@ impl Default for Preferences {
             battery_saver: true,
             close_to_tray: false,
             preferred_output_id: None,
+            preferred_input_id: None,
             fallback_output_id: None,
             auto_check_updates: true,
             auto_download_updates: false,
             auto_install_updates: false,
-            update_channel: if option_env!("MULTIHEAR_RELEASE_CHANNEL") == Some("beta") {
-                UpdateChannel::Beta
-            } else {
-                UpdateChannel::Stable
-            },
+            update_channel: UpdateChannel::Beta,
             skipped_update: None,
             onboarding_version: 0,
             onboarding_page: 0,
@@ -283,25 +281,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn release_channel_seeds_missing_preferences_and_respects_existing_choices() {
-        let directory = tempfile::tempdir().unwrap();
-        let path = directory.path().join("settings.json");
-        let expected = option_env!("MULTIHEAR_RELEASE_CHANNEL").unwrap_or("stable");
-        assert_eq!(
-            load_from(&path).unwrap().preferences.update_channel.name(),
-            expected
-        );
-        assert!(load_from(&path).unwrap().preferences.auto_check_updates);
-        for channel in ["stable", "beta"] {
-            fs::write(
-                &path,
-                format!(r#"{{"updateChannel":"{channel}","autoCheckUpdates":false}}"#),
-            )
-            .unwrap();
-            let saved = load_from(&path).unwrap().preferences;
-            assert_eq!(saved.update_channel.name(), channel);
-            assert!(!saved.auto_check_updates);
-        }
+    fn beta_default_does_not_override_explicit_stable_preferences() {
+        assert!(Preferences::default().update_channel == UpdateChannel::Beta);
+        let saved: Preferences = serde_json::from_str(r#"{"updateChannel":"stable"}"#).unwrap();
+        assert!(saved.update_channel == UpdateChannel::Stable);
     }
 
     #[test]
@@ -341,6 +324,7 @@ mod tests {
         ));
         assert!(loaded.preferences.ambient_motion);
         assert!(loaded.preferences.preferred_output_id.is_none());
+        assert!(loaded.preferences.preferred_input_id.is_none());
         assert!(loaded.preferences.fallback_output_id.is_none());
     }
 
@@ -359,6 +343,7 @@ mod tests {
                 reduce_transparency: true,
                 preferred_output_id: Some("{0.0.0.00000000}.{preferred}".into()),
                 fallback_output_id: Some("{0.0.0.00000000}.{fallback}".into()),
+                preferred_input_id: Some("capture-endpoint".into()),
                 ..Preferences::default()
             },
         )
@@ -370,6 +355,10 @@ mod tests {
             VisualQuality::Off
         ));
         assert!(!loaded.preferences.ambient_motion);
+        assert_eq!(
+            loaded.preferences.preferred_input_id.as_deref(),
+            Some("capture-endpoint")
+        );
         assert!(loaded.preferences.reduce_transparency);
         assert_eq!(
             loaded.preferences.preferred_output_id.as_deref(),

@@ -14,6 +14,7 @@ use windows::{
 };
 use windows_collections::IIterable;
 
+mod microphone;
 mod output;
 mod pairing;
 mod telephony;
@@ -406,3 +407,4 @@ impl Drop for Connection<'_> {
         }
     }
 }
+mod routing;

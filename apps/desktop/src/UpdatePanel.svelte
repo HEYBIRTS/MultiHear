@@ -3,6 +3,7 @@
   import { Download, ExternalLink, RefreshCw } from '@lucide/svelte';
   import { version } from '../package.json';
   import type { Message } from './i18n';
+  import { openPortableRelease } from './native';
   import type { UpdateView } from './native';
 
   let { t, language, update, review, request, confirmInstall, cancel, repository, skip }: {
@@ -16,6 +17,7 @@
     repository: () => void;
     skip: (version: string) => void;
   } = $props();
+  let linkFailed = $state(false);
   let modal: HTMLDialogElement;
   let busy = $derived(['updateChecking', 'updateDownloading', 'updateVerifying', 'updateInstalling'].includes(update.stage));
   let ready = $derived(update.stage === 'updateReady' || update.stage === 'updateAudioBusy');
@@ -35,6 +37,7 @@
     <div class="setting-row">
       <div class="row-copy" aria-live="polite">
         <strong>{t(update.stage)}</strong>
+        {#if update.portable}<p>{t('updatePortable')}</p>{/if}
         {#if update.release}<p>{t('latestVersion', { version: update.release.version })}</p>{/if}
         {#if update.lastCheck}<p>{t('lastUpdateCheck', { date: new Date(update.lastCheck * 1000).toLocaleString(language) })}</p>{/if}
       </div>
@@ -81,7 +84,10 @@
     <button class="action" type="button" onclick={() => confirmInstall(false)}>{t('remindLater')}</button>
     {#if update.stage === 'updateDownloading'}
       <button class="action" type="button" onclick={cancel}>{t('cancelDownload')}</button>
-    {:else if update.release && !busy && update.stage !== 'updateSkipped'}
+    {:else if update.portable && update.release && update.stage === 'updateAvailable'}
+      {#if linkFailed}<p role="alert">{t('updateUnable')}</p>{/if}
+      <button class="action primary" type="button" onclick={() => void openPortableRelease().catch(() => { linkFailed = true; })}>{t('portableDownload')}</button>
+    {:else if !update.portable && update.release && !busy && update.stage !== 'updateSkipped'}
       {#if !ready}<button class="action" type="button" onclick={() => skip(update.release?.version ?? '')}>{t('skipUpdate')}</button>{/if}
       <button class="action primary" type="button" onclick={() => request(ready ? 'install' : 'download')}>
         <Download size={15} aria-hidden="true" />{t(ready ? 'installUpdate' : 'downloadUpdate')}

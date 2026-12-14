@@ -1,5 +1,9 @@
 # Changelog / Değişiklik günlüğü
 
+## v0.2.0-beta.2 · Candidate / Aday
+
+[Brand, audio settings and signed updater / Marka, ses ayarları ve imzalı güncelleyici](docs/release-notes/0.2.0-beta.2.md)
+
 ## v0.1.0
 
 ### English

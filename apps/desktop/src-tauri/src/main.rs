@@ -10,8 +10,10 @@ use tauri::{Emitter, Manager, WebviewWindow};
 mod agent;
 mod cleanup;
 mod desktop;
+mod microphone;
 #[cfg(feature = "native-profile")]
 mod profile;
+mod routing;
 mod tray;
 mod updates;
 
@@ -19,6 +21,7 @@ pub(crate) fn set_native_visibility(window: &WebviewWindow, visible: bool) -> ta
     if visible {
         window.show()?;
     } else {
+        microphone::stop();
         window.hide()?;
     }
     // An unfocused WebView can stay document-visible throughout a native hide.
@@ -30,7 +33,7 @@ async fn agent_snapshot(epoch: String, revision: u64) -> Result<Snapshot, Failur
     #[cfg(feature = "native-profile")]
     profile::SNAPSHOTS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     match agent::send(Request::Snapshot { epoch, revision }, false).await? {
-        Response::Snapshot { snapshot } => Ok(snapshot),
+        Response::Snapshot { snapshot } => Ok(*snapshot),
         _ => Err(Failure::stage("agentUnavailable")),
     }
 }
@@ -50,11 +53,6 @@ fn startup_enabled() -> bool {
 #[tauri::command]
 fn set_startup(enabled: bool) -> Result<(), &'static str> {
     agent::set_startup(enabled).map_err(|_| "startupError")
-}
-
-#[tauri::command]
-fn open_windows_sound_settings() -> Result<(), &'static str> {
-    open_target("ms-settings:sound").map_err(|_| "soundSettingsFailed")
 }
 
 #[tauri::command]
@@ -98,7 +96,7 @@ async fn export_diagnostics() -> Result<String, Failure> {
         return Err(Failure::stage("exportError"));
     };
     tokio::task::spawn_blocking(move || {
-        multihear_config::save_diagnostics(&diagnostic_payload(snapshot))
+        multihear_config::save_diagnostics(&diagnostic_payload(*snapshot))
     })
     .await
     .map_err(|_| Failure::stage("exportError"))?
@@ -281,6 +279,12 @@ fn main() {
         })
         .on_window_event(|window, event| {
             if window.label() == "main"
+                && matches!(event, tauri::WindowEvent::Resized(_))
+                && window.is_minimized().unwrap_or(false)
+            {
+                microphone::stop();
+            }
+            if window.label() == "main"
                 && let tauri::WindowEvent::CloseRequested { api, .. } = event
             {
                 api.prevent_close();
@@ -291,13 +295,18 @@ fn main() {
             agent_snapshot,
             agent_action,
             export_diagnostics,
-            open_windows_sound_settings,
+            routing::set_phone_output,
             open_windows_bluetooth_settings,
             startup_enabled,
             set_startup,
             load_preferences,
             save_preferences,
             on_battery,
+            microphone::capture_endpoints,
+            microphone::output_signal,
+            microphone::test_microphone,
+            microphone::stop_microphone_test,
+            microphone::mute_microphone_test,
             tray::update_tray,
             desktop::take_update_intent,
             updates::update_status,
@@ -305,7 +314,8 @@ fn main() {
             updates::download_update,
             updates::cancel_update,
             updates::install_update,
-            updates::open_update_repository
+            updates::open_update_repository,
+            updates::open_portable_release
         ])
         .build(context)
         .expect("MultiHear desktop failed to start")

@@ -5,13 +5,14 @@
   import { isTauri } from '@tauri-apps/api/core';
   import { getCurrentWindow } from '@tauri-apps/api/window';
   import {
-    AudioLines, Bluetooth, CircleHelp, Headphones, House, Minus, PanelsTopLeft,
+    Bluetooth, CircleHelp, Headphones, House, Minus, PanelsTopLeft,
     RefreshCw, Settings2, Smartphone, Square, Stethoscope, X,
   } from '@lucide/svelte';
   import { resolveLanguage, translator } from './i18n';
   import {
+    captureEndpoints, outputSignal, testMicrophone, stopMicrophoneTest, muteMicrophoneTest, type CaptureInventory,
     agentAction, checkBattery, defaultPreferences, exportDiagnostics, inspectAudio, loadPreferences,
-    openWindowsSoundSettings, qualities, savePreferences, setStartup, startupEnabled, updateTray,
+    qualities, setPhoneOutput, savePreferences, setStartup, startupEnabled, updateTray,
     cancelUpdate, checkUpdate, downloadUpdate, emptyUpdate, installUpdate, openUpdateRepository, openWindowsBluetoothSettings,
     takeUpdateIntent, updateStatus, type AgentAction, type DeviceState, type Preferences, type ProbeError, type Snapshot,
     type UpdateView, type VisualQuality,
@@ -29,7 +30,6 @@
 
   const pages = [
     { name: 'home', icon: House },
-    { name: 'audio', icon: Headphones },
     { name: 'settings', icon: Settings2 },
     { name: 'diagnostics', icon: Stethoscope },
     { name: 'about', icon: CircleHelp },
@@ -57,7 +57,7 @@
   const forced = matchMedia('(forced-colors: active)');
   const systemTransparency = matchMedia('(prefers-reduced-transparency: reduce)');
 
-  let page = $state<(typeof pages)[number]['name']>('home');
+  let page = $state<(typeof pages)[number]['name']>(location.hash === '#audio' ? 'settings' : 'home');
   let pageGeneration = $state(0);
   let preferences = $state<Preferences>({ ...defaultPreferences });
   let systemLanguages = $state(navigator.languages);
@@ -107,11 +107,74 @@
   let discoveryError = $derived(snapshot?.discoveryError ?? probeError);
   let outputError = $derived(snapshot?.outputError ?? probeError);
   let output = $derived(snapshot?.output ?? null);
-  let soundSettingsFailed = $state(false);
+  let inputs = $state<CaptureInventory | null>(null);
+  let outputTesting = $state(false);
+  let outputTestResult = $state('');
+  async function checkOutputSignal() {
+    outputTesting = true;
+    outputTestResult = '';
+    try {
+      const result = await outputSignal(null);
+      outputTestResult = `${result.name}: ${Math.round(result.peak * 100)}%`;
+    } catch (error) { outputTestResult = `${t('outputTestFailed')} ${diagnostic(asError(error, 'outputSignal'))}`; }
+    finally { outputTesting = false; }
+  }
+  let microphoneBusy = $state(false);
+  let microphoneMuted = $state(false);
+  let microphonePeak = $state(0);
+  let microphoneError = $state<ProbeError | null>(null);
+  const inputChoices = $derived([
+    { value: '', label: t('followWindowsDefault') },
+    ...(inputs?.endpoints ?? []).map(endpoint => ({ value: endpoint.id, label: endpoint.name || t('unnamedOutput') })),
+    ...(preferences.preferredInputId && !inputs?.endpoints.some(endpoint => endpoint.id === preferences.preferredInputId)
+      ? [{ value: preferences.preferredInputId, label: t('outputDeviceUnavailable') }] : []),
+  ]);
+  async function refreshInputs() {
+    try { inputs = await captureEndpoints(); microphoneError = null; }
+    catch (error) { microphoneError = asError(error, 'microphoneOpen'); }
+  }
+  async function runMicrophoneTest() {
+    microphoneBusy = true;
+    microphoneMuted = false;
+    microphoneError = null;
+    try { await testMicrophone(preferences.preferredInputId); }
+    catch (error) { microphoneError = asError(error, 'microphoneOpen'); }
+    finally { microphoneBusy = false; microphonePeak = 0; }
+  }
+  async function muteLocalTest() {
+    const next = !microphoneMuted;
+    try { await muteMicrophoneTest(next); microphoneMuted = next; }
+    catch (error) { microphoneError = asError(error, 'microphoneOpen'); }
+  }
+  $effect(() => { if (desktop && microphoneBusy && !shown) void stopMicrophoneTest().catch(() => {}); });
+
   let renderEndpoints = $derived(snapshot?.renderEndpoints ?? null);
-  let preferredEndpoint = $derived(renderEndpoints?.find(endpoint => endpoint.id === preferences.preferredOutputId));
-  let fallbackEndpoint = $derived(renderEndpoints?.find(endpoint => endpoint.id === preferences.fallbackOutputId));
-  let suggestedEndpoint = $derived(preferences.preferredOutputId ? preferredEndpoint ?? fallbackEndpoint : undefined);
+  let routeFailed = $state(false);
+  async function chooseOutput(value: string) {
+    if (saving || !readyToEdit) return;
+    saving = true;
+    const id = value || null;
+    try {
+      await setPhoneOutput(id);
+      preferences = { ...preferences, preferredOutputId: id };
+      routeFailed = false;
+      preferenceMessage = null;
+    } catch (error) {
+      if (error === 'saveSettings') preferenceMessage = 'saveSettings';
+      else routeFailed = true;
+    } finally { saving = false; }
+  }
+  function outputChoices(selection: string | null, exclude?: string | null) {
+    const options = [{ value: '', label: t('followWindowsDefault') }];
+    for (const endpoint of renderEndpoints ?? []) {
+      if (endpoint.id !== exclude) options.push({ value: endpoint.id, label: endpoint.name || t('unnamedOutput') });
+    }
+    if (selection && !options.some(option => option.value === selection)) {
+      options.push({ value: selection, label: t(renderEndpoints ? 'outputDeviceUnavailable' : 'outputListUnavailable') });
+    }
+    return options;
+  }
+
   let connected = $derived(snapshot?.connected ?? 0);
   let working = $state(false);
   let actionError = $state<ProbeError | null>(null);
@@ -237,6 +300,8 @@
 
   function navigate(next: typeof page) {
     if (next !== 'about') updateReview = false;
+    if (next !== 'settings' && microphoneBusy) void stopMicrophoneTest().catch(() => {});
+    if (next === 'settings' && desktop) void refreshInputs();
     if (page === next) return;
     finishLeavingPages();
     const current = main?.querySelector<HTMLElement>('.page:not([data-leaving])');
@@ -362,22 +427,6 @@
     }
   }
 
-  function outputChoices(selection: string | null, exclude?: string | null) {
-    const options = [{ value: '', label: t('followWindowsDefault') }];
-    for (const endpoint of renderEndpoints ?? []) {
-      if (endpoint.id !== exclude) options.push({ value: endpoint.id, label: endpoint.name || t('unnamedOutput') });
-    }
-    if (selection && !options.some(option => option.value === selection)) {
-      options.push({ value: selection, label: t(renderEndpoints ? 'outputDeviceUnavailable' : 'outputListUnavailable') });
-    }
-    return options;
-  }
-
-  async function openSoundSettings() {
-    soundSettingsFailed = false;
-    try { await openWindowsSoundSettings(); } catch { soundSettingsFailed = true; }
-  }
-
   onMount(() => {
     renderer = mountGlass(shell, canvas, glassOptions);
     const inspectRenderer = new MutationObserver(() => {
@@ -390,7 +439,13 @@
         try {
           const next = await inspectAudio(snapshot?.epoch, snapshot?.revision);
           if (!watching) return;
-          if (next.epoch !== snapshot?.epoch || next.revision !== snapshot?.revision) snapshot = next;
+          if (next.epoch !== snapshot?.epoch || next.revision !== snapshot?.revision) {
+            snapshot = next;
+            if (next.audioInput) {
+              inputs = { defaultId: next.audioInput.defaultId, endpoints: next.audioInput.endpoints ?? [] };
+              microphoneError = next.audioInput.error;
+            }
+          }
           probeError = null;
           checking = next.scanning;
         } catch (error) {
@@ -466,9 +521,13 @@
       }
     });
     const windowSubscriptions = [nativeResize, nativeVisibility,
+      nativeWindow?.listen<number>('multihear-microphone-level', ({ payload }) => {
+        if (watching && microphoneBusy) microphonePeak = Math.min(1, Math.max(0, payload));
+      }),
       nativeWindow?.listen<UpdateView>('multihear-update', ({ payload }) => {
         if (watching && payload.channel === preferences.updateChannel) release = payload;
       }),
+      nativeWindow?.listen<boolean>('multihear-route-error', e => { routeFailed = e.payload; }),
       nativeWindow?.listen('multihear-update-intent', () => { if (watching && readyToEdit) void checkFromTray(); }),
       nativeWindow?.listen('multihear-quit-error', () => { if (watching) quitError = true; }),
     ];
@@ -480,6 +539,7 @@
     window.addEventListener('languagechange', system);
     return () => {
       watching = false;
+      if (desktop && microphoneBusy) void stopMicrophoneTest().catch(() => {});
       finishLeavingPages();
       renderer?.dispose();
       inspectRenderer.disconnect();
@@ -523,33 +583,25 @@
     <div class="setting-row">
       <div class="row-copy"><strong id="preferred-output-label">{t('preferredOutput')}</strong><p>{t('preferredOutputDescription')}</p></div>
       <Choice id="preferred-output" label={t('preferredOutput')} value={preferences.preferredOutputId ?? ''}
-        options={outputChoices(preferences.preferredOutputId)} disabled={!desktop || saving || !readyToEdit}
-        change={id => changePreferences({
-          preferredOutputId: id || null, fallbackOutputId: id === preferences.fallbackOutputId ? null : preferences.fallbackOutputId,
-        })} />
+        options={outputChoices(preferences.preferredOutputId)} disabled={!desktop || !renderEndpoints || saving || !readyToEdit}
+        change={chooseOutput} />
     </div>
-    {#if preferences.preferredOutputId}
-      <div class="setting-row">
-        <div class="row-copy"><strong id="fallback-output-label">{t('outputFallback')}</strong><p>{t('outputFallbackDescription')}</p></div>
-        <Choice id="fallback-output" label={t('outputFallback')} value={preferences.fallbackOutputId ?? ''}
-          options={outputChoices(preferences.fallbackOutputId, preferences.preferredOutputId)}
-          disabled={!desktop || saving || !readyToEdit} change={id => changePreferences({ fallbackOutputId: id || null })} />
-      </div>
-    {/if}
+
     <div class="setting-row">
       <div class="row-copy" aria-live="polite">
         <strong>{t('activeOutput')}</strong><p>{outputLabel}</p>
-        <p>{t('receiverOutputUnreported')}</p>
-        {#if suggestedEndpoint && suggestedEndpoint.id !== snapshot?.defaultOutputId}
-          <p>{t('selectOutputInWindows', { output: suggestedEndpoint.name || t('unnamedOutput') })}</p>
-        {:else if renderEndpoints && preferences.preferredOutputId && !preferredEndpoint}
+        {#if routeFailed}<p role="alert">{t('routeFailed')}</p>
+        {:else if renderEndpoints && preferences.preferredOutputId && !renderEndpoints.some(d => d.id === preferences.preferredOutputId)}
           <p>{t('preferredOutputUnavailable')}</p>
         {/if}
-        {#if !renderEndpoints && !checking}<p>{t('outputListUnavailable')}</p>{/if}
       </div>
-      <button type="button" class="action" disabled={!desktop} onclick={openSoundSettings}>{t('windowsSoundSettings')}</button>
     </div>
-    {#if soundSettingsFailed}<p role="status" class="inline-notice">{t('soundSettingsFailed')}</p>{/if}
+    <div class="setting-row">
+      <div class="row-copy"><strong>{t('outputTest')}</strong><p>{t('outputTestDescription')}</p>
+        {#if outputTestResult}<p role="status">{outputTestResult}</p>{/if}
+      </div>
+      <button class="action" type="button" disabled={!desktop || outputTesting} onclick={checkOutputSignal}>{t(outputTesting ? 'checking' : 'outputTest')}</button>
+    </div>
   </div>
 {/snippet}
 
@@ -562,7 +614,7 @@
       <div class="orbit orbit-inner"></div>
       <div class="bridge-route"></div>
       <div class="bridge-node bridge-source"><Smartphone size={23} strokeWidth={1.55} /></div>
-      <div class="bridge-core"><AudioLines size={42} strokeWidth={1.5} /></div>
+      <div class="bridge-core"><img src="/multihear.svg" width="46" height="46" alt="" /></div>
       <div class="bridge-node bridge-output"><Headphones size={25} strokeWidth={1.55} /></div>
     </div>
     <figcaption>
@@ -706,22 +758,34 @@
             </div>
             {@render bridge()}
           </div>
-        {:else if view === 'audio'}
-          <div class="page-heading"><h1>{t('audioTitle')}</h1><p>{t('audioDescription')}</p></div>
-          <div class="overview">
-            <section class="section">
-              <div class="section-heading"><h2>{t('windowsAudio')}</h2>{@render refreshButton()}</div>
-              {#if preferenceMessage}<p class="notice" role="status">{t(preferenceMessage)}</p>{/if}
-              {@render outputPreferences()}
-            </section>
-            {@render bridge()}
-          </div>
         {:else if view === 'settings'}
           <div class="page-heading"><h1>{t('settingsTitle')}</h1><p>{t('settingsDescriptionRuntime')}</p></div>
           {#if preferenceMessage}<p class="notice" role="status">{t(preferenceMessage)}</p>{/if}
           <section class="section preferences">
             <div class="section-heading"><h2>{t('audioOutput')}</h2></div>
             {@render outputPreferences()}
+          </section>
+          <section class="section preferences">
+            <div class="section-heading"><h2>{t('microphoneTitle')}</h2>
+              <button type="button" class="action" disabled={!desktop || microphoneBusy} onclick={refreshInputs}>{t('refresh')}</button>
+            </div>
+            <div class="glass-group" data-glass="group">
+              <div class="setting-row">
+                <div class="row-copy"><strong id="microphone-input-label">{t('microphoneTitle')}</strong><p>{t('microphoneLocalOnly')}</p></div>
+                <Choice id="microphone-input" label={t('microphoneTitle')} value={preferences.preferredInputId ?? ''}
+                  options={inputChoices} disabled={!desktop || microphoneBusy || saving || !readyToEdit}
+                  change={id => changePreferences({ preferredInputId: id || null })} />
+              </div>
+              <div class="setting-row">
+                <div class="row-copy"><strong>{t('microphoneLevel')}</strong>
+                  <progress aria-label={t('microphoneLevel')} max="1" value={microphonePeak}></progress>
+                  <p>{microphoneBusy ? t('microphoneTesting') : t('microphoneIdle')}</p>
+                </div>
+                <button class="action" type="button" disabled={!desktop || !inputs} onclick={() => microphoneBusy ? stopMicrophoneTest() : runMicrophoneTest()}>{t(microphoneBusy ? 'microphoneStop' : 'microphoneStart')}</button>
+                {#if microphoneBusy}<button class="action" type="button" aria-pressed={microphoneMuted} onclick={muteLocalTest}>{t(microphoneMuted ? 'microphoneUnmute' : 'microphoneMute')}</button>{/if}
+              </div>
+              {#if microphoneError}<p class="inline-notice" role="status">{t('microphoneFailed')} {diagnostic(microphoneError)}</p>{/if}
+            </div>
           </section>
           <section class="section preferences">
             <div class="section-heading"><h2>{t('handsFreeCalling')}</h2></div>
@@ -760,7 +824,7 @@
               {#each ['autoCheckUpdates', 'autoDownloadUpdates', 'autoInstallUpdates'] as const as key}
                 <div class="setting-row">
                   <div class="row-copy"><strong id={key + '-label'}>{t(key)}</strong></div>
-                  <Switch checked={preferences[key]} disabled={!desktop || saving} {motion}
+                  <Switch checked={preferences[key]} disabled={!desktop || saving || (!!release.portable && key !== 'autoCheckUpdates')} {motion}
                     labelledby={key + '-label'} describedby="" flip={() => changePreferences({ [key]: !preferences[key] })} />
                 </div>
               {/each}
@@ -859,6 +923,14 @@
                 <p>{t('aboutBuild', { channel: t(preferences.updateChannel), arch: 'x64' })}</p></div>
             </div>
           </section>
+          <div class="glass-group" data-glass="group">
+              <div class="setting-row">
+                <strong id="about-channel-label">{t('updateChannel')}</strong>
+                <Choice id="about-channel" label={t('updateChannel')} value={preferences.updateChannel} disabled={!desktop || saving}
+                  options={[{value:'stable',label:t('stable')},{value:'beta',label:t('beta')}]}
+                  change={value => changePreferences({ updateChannel: value === 'beta' ? 'beta' : 'stable' })} />
+              </div>
+          </div>
           {#if key === pageGeneration}
             <UpdatePanel {t} {language} update={release} review={updateReview && page === 'about'}
               request={requestUpdate} confirmInstall={visible => { updateReview = visible; }}

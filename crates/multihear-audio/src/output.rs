@@ -7,7 +7,7 @@ use windows::{
         Media::Audio::{
             DEVICE_STATE, DEVICE_STATE_ACTIVE, EDataFlow, ERole, IMMDevice, IMMDeviceEnumerator,
             IMMNotificationClient, IMMNotificationClient_Impl, MMDeviceEnumerator, eCapture,
-            eCommunications, eConsole, eRender,
+            eCommunications, eConsole, eMultimedia, eRender,
         },
         System::Com::{
             CLSCTX_ALL, CoCreateInstance, CoTaskMemFree, STGM_READ,
@@ -53,7 +53,9 @@ impl IMMNotificationClient_Impl for OutputNotifications_Impl {
         role: ERole,
         _: &PCWSTR,
     ) -> windows::core::Result<()> {
-        if flow == eRender && role == eConsole {
+        if (flow == eRender || flow == eCapture)
+            && (role == eConsole || role == eMultimedia || role == eCommunications)
+        {
             (self.0)();
         }
         Ok(())
@@ -82,11 +84,11 @@ impl Drop for OutputWatcher<'_> {
     }
 }
 
-fn enumerator() -> Result<IMMDeviceEnumerator> {
+pub(super) fn enumerator() -> Result<IMMDeviceEnumerator> {
     unsafe { CoCreateInstance(&MMDeviceEnumerator, None, CLSCTX_ALL) }.stage("defaultOutput")
 }
 
-fn take_string(string: PWSTR) -> Result<String> {
+pub(super) fn take_string(string: PWSTR) -> Result<String> {
     let text = unsafe { string.to_string() };
     unsafe { CoTaskMemFree(Some(string.0.cast())) };
     text.map_err(|_| AudioError {
@@ -119,8 +121,11 @@ fn default_endpoint(
     }
 }
 
-fn active_endpoints(enumerator: &IMMDeviceEnumerator) -> Result<Vec<RenderEndpoint>> {
-    let devices = unsafe { enumerator.EnumAudioEndpoints(eRender, DEVICE_STATE_ACTIVE) }
+fn active_endpoints(
+    enumerator: &IMMDeviceEnumerator,
+    flow: EDataFlow,
+) -> Result<Vec<RenderEndpoint>> {
+    let devices = unsafe { enumerator.EnumAudioEndpoints(flow, DEVICE_STATE_ACTIVE) }
         .stage("defaultOutput")?;
     let count = unsafe { devices.GetCount() }.stage("defaultOutput")?;
     let mut endpoints = Vec::new();
@@ -141,6 +146,34 @@ fn active_endpoints(enumerator: &IMMDeviceEnumerator) -> Result<Vec<RenderEndpoi
 }
 
 impl AudioSession {
+    /// Read the selected render endpoint's aggregate peak; this cannot attribute Bluetooth audio.
+    pub fn output_signal(&self, id: Option<&str>) -> Result<(RenderEndpoint, f32)> {
+        use windows::Win32::Media::Audio::Endpoints::IAudioMeterInformation;
+        let inventory = self.output_inventory()?;
+        let selected = id
+            .map(str::to_owned)
+            .or_else(|| inventory.default.map(|endpoint| endpoint.id));
+        let endpoint = inventory
+            .endpoints?
+            .into_iter()
+            .find(|endpoint| Some(&endpoint.id) == selected.as_ref())
+            .ok_or(AudioError {
+                stage: "outputUnavailable",
+                code: None,
+            })?;
+        let device =
+            unsafe { enumerator()?.GetDevice(&windows::core::HSTRING::from(&endpoint.id)) }
+                .stage("outputSignal")?;
+        let meter: IAudioMeterInformation =
+            unsafe { device.Activate(CLSCTX_ALL, None) }.stage("outputSignal")?;
+        let mut peak = 0.0_f32;
+        for _ in 0..20 {
+            peak = peak.max(unsafe { meter.GetPeakValue() }.stage("outputSignal")?);
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+        Ok((endpoint, peak.clamp(0.0, 1.0)))
+    }
+
     pub fn default_output(&self) -> Result<Option<String>> {
         Ok(default_endpoint(&enumerator()?, eRender, eConsole)?.map(|endpoint| endpoint.name))
     }
@@ -157,7 +190,15 @@ impl AudioSession {
         let enumerator = enumerator()?;
         Ok(OutputInventory {
             default: default_endpoint(&enumerator, eRender, eConsole)?,
-            endpoints: active_endpoints(&enumerator),
+            endpoints: active_endpoints(&enumerator, eRender),
+        })
+    }
+
+    pub fn capture_inventory(&self) -> Result<OutputInventory> {
+        let enumerator = enumerator()?;
+        Ok(OutputInventory {
+            default: default_endpoint(&enumerator, eCapture, eCommunications)?,
+            endpoints: active_endpoints(&enumerator, eCapture),
         })
     }
 

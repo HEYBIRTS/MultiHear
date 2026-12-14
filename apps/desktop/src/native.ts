@@ -15,6 +15,7 @@ export interface Preferences {
   batterySaver: boolean;
   closeToTray: boolean;
   preferredOutputId: string | null;
+  preferredInputId: string | null;
   fallbackOutputId: string | null;
   autoCheckUpdates: boolean;
   autoDownloadUpdates: boolean;
@@ -31,9 +32,9 @@ export interface Preferences {
 export const defaultPreferences: Preferences = {
   language: 'system', theme: 'system', reduceMotion: false,
   visualQuality: 'high', ambientMotion: true, reduceTransparency: false, batterySaver: true, closeToTray: false,
-  preferredOutputId: null, fallbackOutputId: null,
+  preferredOutputId: null, fallbackOutputId: null, preferredInputId: null,
   autoCheckUpdates: true, autoDownloadUpdates: false, autoInstallUpdates: false,
-  updateChannel: 'stable', skippedUpdate: null, onboardingVersion: 0, onboardingPage: 0,
+  updateChannel: 'beta', skippedUpdate: null, onboardingVersion: 0, onboardingPage: 0,
   onboardingSkipped: false, lastSeenVersion: null, startInTray: true,
 };
 
@@ -45,10 +46,11 @@ interface LoadedPreferences {
 
 export interface UpdateView {
   stage: 'updateUnchecked' | 'updateUnconfigured' | 'updateChecking' | 'updateAvailable' | 'updateCurrent'
-    | 'updateUnable' | 'updateManifestError' | 'updateSignatureError' | 'updateBusy' | 'updateDownloading'
+    | 'updateConnectionError' | 'updateNoStable' | 'updatePortable' | 'updateUnable' | 'updateManifestError' | 'updateSignatureError' | 'updateBusy' | 'updateDownloading'
     | 'updateCancelled' | 'updateFailed' | 'updateVerifying' | 'updateReady' | 'updateAudioBusy' | 'updateInstalling' | 'updateSkipped';
   channel: Preferences['updateChannel'];
   configured: boolean;
+  portable?: boolean;
   repository?: string;
   lastCheck?: number;
   release?: { version: string; title: string; notes: string; date?: string; size?: number };
@@ -96,6 +98,7 @@ export interface Snapshot {
   output: string | null;
   defaultOutputId?: string | null;
   renderEndpoints?: { id: string; name: string }[] | null;
+  audioInput?: { defaultId: string | null; endpoints: { id: string; name: string }[] | null; error: ProbeError | null } | null;
   discoveryError: ProbeError | null;
   outputError: ProbeError | null;
   diagnostics: { time: number; event: string; code: number | null }[];
@@ -109,7 +112,7 @@ export async function inspectAudio(epoch = '', revision = 0) {
 export const agentAction = (action: AgentAction) => invoke<void>('agent_action', { action });
 export const startupEnabled = () => invoke<boolean>('startup_enabled');
 export const openWindowsBluetoothSettings = () => invoke<void>('open_windows_bluetooth_settings');
-export const openWindowsSoundSettings = () => invoke<void>('open_windows_sound_settings');
+export const setPhoneOutput = (id: string | null) => invoke<void>('set_phone_output', { id });
 export const setStartup = (enabled: boolean) => invoke<void>('set_startup', { enabled });
 export const updateTray = (language: string, connected: number) =>
   invoke<void>('update_tray', { language, connected });
@@ -118,3 +121,16 @@ export const loadPreferences = () => invoke<LoadedPreferences>('load_preferences
 export const checkBattery = () => isTauri() ? invoke<boolean>('on_battery') : Promise.resolve(false);
 export const savePreferences = (preferences: Preferences) =>
   invoke<void>('save_preferences', { preferences });
+
+
+export interface CaptureInventory {
+  defaultId: string | null;
+  endpoints: { id: string; name: string }[];
+}
+export const captureEndpoints = () => invoke<CaptureInventory>('capture_endpoints');
+export const outputSignal = (id: string | null) => invoke<{ id: string; name: string; peak: number }>('output_signal', { id });
+export const testMicrophone = (id: string | null) => invoke<void>('test_microphone', { id });
+export const stopMicrophoneTest = () => invoke<void>('stop_microphone_test');
+export const muteMicrophoneTest = (muted: boolean) => invoke<void>('mute_microphone_test', { muted });
+
+export const openPortableRelease = () => invoke<void>('open_portable_release');

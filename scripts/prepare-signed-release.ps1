@@ -1,4 +1,5 @@
 # MultiHear-authored portions: GPL-3.0-only with the permission in LICENSE-EXCEPTION.md.
+param([string] $OutputDirectory)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 
@@ -31,7 +32,8 @@ if ($env:MULTIHEAR_RELEASE_CHANNEL -ceq 'stable' -and $version -match '-') {
 
 $notesPath = Join-Path $root "docs/release-notes/$version.md"
 $notes = Get-Content -LiteralPath $notesPath -Raw
-$output = (New-Item -ItemType Directory -Force (Join-Path $root 'target/signed-release')).FullName
+$outputPath = if ($OutputDirectory) { $OutputDirectory } else { Join-Path $root 'target/signed-release' }
+$output = (New-Item -ItemType Directory -Force $outputPath).FullName
 $overlay = Join-Path $output 'tauri-release-config.json'
 @{
     bundle = @{ createUpdaterArtifacts = $true }
@@ -46,8 +48,8 @@ $name = "MultiHear_${version}_x64-setup.exe"
 foreach ($file in @($name, "$name.sig")) {
     Copy-Item -LiteralPath (Join-Path $releaseBuild "bundle/nsis/$file") -Destination $output
 }
-Copy-Item -LiteralPath (Join-Path $releaseBuild 'multihear-desktop.exe') -Destination $output
-Copy-Item -LiteralPath (Join-Path $releaseBuild 'MultiHear Setup.exe') -Destination $output
+Copy-Item -LiteralPath (Join-Path $releaseBuild 'multihear-desktop.exe') -Destination (Join-Path $output 'MultiHear.Portable.exe')
+Copy-Item -LiteralPath (Join-Path $releaseBuild 'MultiHear Setup.exe') -Destination (Join-Path $output 'MultiHear.Setup.exe')
 
 $installer = Get-Item -LiteralPath (Join-Path $output $name)
 $signature = (Get-Content -LiteralPath (Join-Path $output "$name.sig") -Raw).Trim()
@@ -67,9 +69,30 @@ $tag = "v$version"
         }
     }
 } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $manifest -Encoding utf8NoBOM
-npm --prefix $desktop run tauri -- signer sign --app-version $version $manifest
+$savedSigningKey = $env:TAURI_SIGNING_PRIVATE_KEY
+try {
+    # `tauri build` accepts a path in this variable; `signer sign` expects key text.
+    # Read it only into this process environment, never a command argument or log.
+    if ([IO.File]::Exists($savedSigningKey)) {
+        $env:TAURI_SIGNING_PRIVATE_KEY = [IO.File]::ReadAllText($savedSigningKey).Trim()
+    }
+    npm --prefix $desktop run tauri -- signer sign --app-version $version $manifest
+    if ($env:MULTIHEAR_RELEASE_CHANNEL -ceq 'stable') {
+        # The stable version is also eligible for beta clients, with a separate signed channel label.
+        $betaDir = (New-Item -ItemType Directory -Force (Join-Path $output 'beta')).FullName
+        $betaManifest = Join-Path $betaDir 'latest.json'
+        $beta = Get-Content $manifest -Raw | ConvertFrom-Json
+        $beta.channel = 'beta'
+        $beta | ConvertTo-Json -Depth 5 | Set-Content $betaManifest -Encoding utf8NoBOM
+        npm --prefix $desktop run tauri -- signer sign --app-version $version $betaManifest
+    }
+} finally {
+    $env:TAURI_SIGNING_PRIVATE_KEY = $savedSigningKey
+    $savedSigningKey = $null
+}
 
-$files = @($name, "$name.sig", 'multihear-desktop.exe', 'MultiHear Setup.exe', 'latest.json', 'latest.json.sig')
+$files = @($name, "$name.sig", 'MultiHear.Portable.exe', 'MultiHear.Setup.exe', 'latest.json', 'latest.json.sig')
+if ($env:MULTIHEAR_RELEASE_CHANNEL -ceq 'stable') { $files += @('beta/latest.json', 'beta/latest.json.sig') }
 $files | ForEach-Object {
     $hash = Get-FileHash -LiteralPath (Join-Path $output $_) -Algorithm SHA256
     "$($hash.Hash.ToLowerInvariant())  $_"

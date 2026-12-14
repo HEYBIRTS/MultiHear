@@ -14,7 +14,7 @@ pub enum Request {
 #[derive(Deserialize, Serialize)]
 #[serde(tag = "type", rename_all = "camelCase")]
 pub enum Response {
-    Snapshot { snapshot: Snapshot },
+    Snapshot { snapshot: Box<Snapshot> },
     Accepted,
     Error { error: Failure },
 }

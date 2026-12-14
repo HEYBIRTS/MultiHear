@@ -19,7 +19,7 @@ fn main() -> std::process::ExitCode {
         let args: Vec<_> = std::env::args().skip(1).collect();
         if args.is_empty() || matches!(args.as_slice(), [cmd] if cmd == "--help" || cmd == "-h") {
             println!(
-                "MultiHear {}\n\n  multihear probe                Check the receiver API and default output\n  multihear list                 List compatible sources\n  multihear outputs              List active Windows render endpoints\n  multihear telephony-probe      Check phone transport visibility and registration\n  multihear connect              Hold a direct connection until Enter\n  multihear agent-status         Check the running desktop agent\n  multihear agent-connect N      Connect source N through the agent\n  multihear agent-disconnect     Disconnect all agent connections",
+                "MultiHear {}\n\n  multihear probe                Check the receiver API and default output\n  multihear list                 List compatible sources\n  multihear outputs              List active Windows render endpoints\n  multihear inputs               List active Windows capture endpoints\n  multihear input-test           Explicit 10-second local microphone level test\n  multihear telephony-probe      Check phone transport visibility and registration\n  multihear connect              Hold a direct connection until Enter\n  multihear agent-status         Check the running desktop agent\n  multihear agent-connect N      Connect source N through the agent\n  multihear agent-disconnect     Disconnect all agent connections",
                 env!("CARGO_PKG_VERSION")
             );
             return Ok(());
@@ -65,6 +65,49 @@ fn main() -> std::process::ExitCode {
                         if current { " (Windows default)" } else { "" }
                     );
                 }
+            }
+            "output-signal" => {
+                let (endpoint, peak) = session.output_signal(None)?;
+                println!(
+                    "Windows default output aggregate signal: {}; peak {peak:.4}. This does not identify Bluetooth audio.",
+                    endpoint.name
+                );
+            }
+            "inputs" => {
+                let inventory = session.capture_inventory()?;
+                for endpoint in inventory.endpoints? {
+                    let current = inventory
+                        .default
+                        .as_ref()
+                        .is_some_and(|active| active.id == endpoint.id);
+                    println!(
+                        "{}{}",
+                        endpoint.name,
+                        if current {
+                            " (Windows communications default)"
+                        } else {
+                            ""
+                        }
+                    );
+                }
+            }
+            "input-test" => {
+                use std::sync::atomic::AtomicBool;
+                let mut samples = 0;
+                let mut maximum: f32 = 0.0;
+                println!(
+                    "Explicit local microphone test: 10 seconds, no recording or transmission."
+                );
+                session.test_microphone(
+                    None,
+                    &AtomicBool::new(false),
+                    &AtomicBool::new(false),
+                    |level| {
+                        samples += 1;
+                        maximum = maximum.max(level);
+                    },
+                )?;
+                println!("Local capture completed: {samples} level samples; peak {maximum:.4}.");
             }
             "telephony-probe" => {
                 let probe = session.telephony_probe()?;

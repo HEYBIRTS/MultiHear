@@ -233,6 +233,26 @@ impl State {
     }
 
     fn refresh_output(&mut self, session: &AudioSession) -> bool {
+        let (input_id, inputs, input_error) = match session.capture_inventory() {
+            Ok(inventory) => (
+                inventory.default.map(|endpoint| endpoint.id),
+                inventory.endpoints.map(|endpoints| {
+                    endpoints
+                        .into_iter()
+                        .map(|endpoint| crate::RenderEndpoint {
+                            id: endpoint.id,
+                            name: endpoint.name,
+                        })
+                        .collect()
+                }),
+                None,
+            ),
+            Err(error) => (None, Ok(Vec::new()), Some(Failure::from(error))),
+        };
+        let (inputs, input_error) = match inputs {
+            Ok(inputs) => (Some(inputs), input_error),
+            Err(error) => (None, Some(Failure::from(error))),
+        };
         let (active, endpoints, error) = match session.output_inventory() {
             Ok(inventory) => match inventory.endpoints {
                 Ok(endpoints) => (
@@ -258,7 +278,17 @@ impl State {
         let changed = self.snapshot.default_output_id != id
             || self.snapshot.output != output
             || self.snapshot.render_endpoints != endpoints
-            || self.snapshot.output_error != error;
+            || self.snapshot.output_error != error
+            || self.snapshot.audio_input.as_ref().is_none_or(|input| {
+                input.default_id != input_id
+                    || input.endpoints != inputs
+                    || input.error != input_error
+            });
+        self.snapshot.audio_input = Some(Box::new(crate::CaptureInventory {
+            default_id: input_id,
+            endpoints: inputs,
+            error: input_error,
+        }));
         self.snapshot.default_output_id = id;
         self.snapshot.output = output;
         self.snapshot.render_endpoints = endpoints;

@@ -24,6 +24,7 @@ pub struct UpdateView {
     stage: &'static str,
     channel: &'static str,
     configured: bool,
+    portable: bool,
     repository: Option<String>,
     last_check: Option<u64>,
     release: Option<Release>,
@@ -56,6 +57,32 @@ pub struct Updates {
 
 fn locked<T>(mutex: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(|error| error.into_inner())
+}
+
+// A copied executable must never launch the registered application's installer.
+fn installed() -> bool {
+    use winreg::{RegKey, enums::HKEY_CURRENT_USER};
+    let Ok(key) = RegKey::predef(HKEY_CURRENT_USER)
+        .open_subkey(r"Software\Microsoft\Windows\CurrentVersion\Uninstall\MultiHear")
+    else {
+        return false;
+    };
+    let Ok(location) = key.get_value::<String, _>("InstallLocation") else {
+        return false;
+    };
+    let Ok(uninstall) = key.get_value::<String, _>("UninstallString") else {
+        return false;
+    };
+    let folder = std::path::Path::new(location.trim_matches('"'));
+    let expected = folder.join("multihear-desktop.exe");
+    folder.is_absolute()
+        && folder.join("uninstall.exe").is_file()
+        && folder.join("uninstall.exe") == std::path::Path::new(uninstall.trim_matches('"'))
+        && expected.canonicalize().is_ok_and(|path| {
+            std::env::current_exe()
+                .and_then(|p| p.canonicalize())
+                .is_ok_and(|exe| path == exe)
+        })
 }
 
 fn source() -> Option<(&'static str, &'static str)> {
@@ -168,9 +195,19 @@ async fn fetch(
         .timeout(Duration::from_secs(seconds))
         .send()
         .await
-        .map_err(|_| "updateUnable")?
-        .error_for_status()
-        .map_err(|_| "updateUnable")?;
+        .map_err(|e| {
+            if e.is_connect() {
+                "updateConnectionError"
+            } else {
+                "updateUnable"
+            }
+        })?;
+    if response.status() == reqwest::StatusCode::NOT_FOUND
+        && response.url().path().contains("/multihear-stable/")
+    {
+        return Err("updateNoStable");
+    }
+    let response = response.error_for_status().map_err(|_| "updateUnable")?;
     receive(response, limit, on_chunk).await
 }
 
@@ -228,6 +265,7 @@ fn initial(channel: UpdateChannel) -> UpdateView {
         },
         channel: channel.name(),
         configured,
+        portable: !installed(),
         repository: Some(REPOSITORY_URL.to_owned()),
         last_check: multihear_config::update_history().last(channel),
         ..UpdateView::default()
@@ -307,11 +345,10 @@ async fn signed_check(
     else {
         return Ok(None);
     };
-    let path = format!("/{repo}/releases/download/");
+    let path = format!("/{repo}/releases/download/v{version}/MultiHear_{version}_x64-setup.exe");
     if !approved_host(&update.download_url)
         || update.download_url.host_str() != Some("github.com")
-        || !update.download_url.path().starts_with(&path)
-        || !update.download_url.path().ends_with(".exe")
+        || update.download_url.path() != path
         || update.download_url.query().is_some()
         || update.download_url.fragment().is_some()
     {
@@ -370,7 +407,7 @@ pub async fn check_update(app: AppHandle, manual: bool) -> Result<UpdateView, &'
     }
     state.publish(&app, "updateChecking");
     let mut result = signed_check(&app, channel).await;
-    if matches!(result, Err("updateUnable")) {
+    if matches!(result, Err("updateUnable" | "updateConnectionError")) {
         tokio::time::sleep(Duration::from_millis(600)).await;
         result = signed_check(&app, channel).await;
     }
@@ -406,6 +443,9 @@ pub async fn check_update(app: AppHandle, manual: bool) -> Result<UpdateView, &'
 pub async fn download_update(app: AppHandle) -> Result<UpdateView, &'static str> {
     let state = app.state::<Updates>();
     let _operation = state.operation.try_lock().map_err(|_| "updateBusy")?;
+    if !installed() {
+        return Ok(state.publish(&app, "updatePortable"));
+    }
     let channel = prefs().update_channel;
     let (update, size) = {
         let mut session = locked(&state.session);
@@ -452,6 +492,7 @@ pub async fn download_update(app: AppHandle) -> Result<UpdateView, &'static str>
     let bytes = match bytes {
         Ok(bytes) if size.is_none_or(|expected| expected == bytes.len() as u64) => bytes,
         Ok(_) => return Ok(state.publish(&app, "updateSignatureError")),
+        Err("updateConnectionError") => return Ok(state.publish(&app, "updateConnectionError")),
         Err("updateCancelled") => return Ok(state.publish(&app, "updateCancelled")),
         Err(_) => return Ok(state.publish(&app, "updateFailed")),
     };
@@ -482,6 +523,9 @@ pub fn cancel_update(state: State<'_, Updates>) {
 pub async fn install_update(app: AppHandle) -> Result<UpdateView, &'static str> {
     let state = app.state::<Updates>();
     let _operation = state.operation.try_lock().map_err(|_| "updateBusy")?;
+    if !installed() {
+        return Ok(state.publish(&app, "updatePortable"));
+    }
     let channel = prefs().update_channel;
     let (update, bytes) = {
         let mut session = locked(&state.session);
@@ -520,6 +564,21 @@ pub async fn install_update(app: AppHandle) -> Result<UpdateView, &'static str> 
 }
 
 #[tauri::command]
+pub fn open_portable_release(state: State<'_, Updates>) -> Result<(), &'static str> {
+    let session = locked(&state.session);
+    let candidate = session
+        .1
+        .as_ref()
+        .filter(|c| c.channel == prefs().update_channel)
+        .ok_or("updateUnchecked")?;
+    crate::open_target(&format!(
+        "{REPOSITORY_URL}/releases/download/v{}/MultiHear.Portable.exe",
+        candidate.update.version
+    ))
+    .map_err(|_| "updateUnable")
+}
+
+#[tauri::command]
 pub fn open_update_repository() -> Result<(), &'static str> {
     crate::open_target(REPOSITORY_URL).map_err(|_| "updateUnable")
 }
@@ -538,6 +597,7 @@ pub fn schedule(app: AppHandle) {
                 && check_update(app.clone(), false)
                     .await
                     .is_ok_and(|view| view.stage == "updateAvailable")
+                && installed()
                 && (settings.auto_download_updates || settings.auto_install_updates)
                 && download_update(app.clone())
                     .await
@@ -555,6 +615,71 @@ pub fn schedule(app: AppHandle) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    #[ignore = "Requires locally signed candidate artifacts; set MULTIHEAR_VERIFY_RELEASE_DIR"]
+    fn local_candidate_signatures_match_the_embedded_production_key() {
+        let directory = std::path::PathBuf::from(
+            std::env::var_os("MULTIHEAR_VERIFY_RELEASE_DIR").expect("artifact directory"),
+        );
+        let key = include_str!("../updater.pub").trim();
+        let manifest = std::fs::read(directory.join("latest.json")).unwrap();
+        let signature = std::fs::read(directory.join("latest.json.sig")).unwrap();
+        let verified = verify_manifest(&manifest, &signature, key).expect("signed metadata");
+        assert_eq!(verified["version"], env!("CARGO_PKG_VERSION"));
+        assert!(matches!(
+            verified["channel"].as_str(),
+            Some("beta" | "stable")
+        ));
+        let mut context = tauri::test::mock_context(tauri::test::noop_assets());
+        context.config_mut().plugins.0.insert(
+            "updater".into(),
+            serde_json::json!({"pubkey": "", "requireSignedVersion": true}),
+        );
+        let app = tauri::test::mock_builder()
+            .plugin(tauri_plugin_updater::Builder::new().build())
+            .build(context)
+            .unwrap();
+        let updater = app
+            .updater_builder()
+            .pubkey(key)
+            .target("windows-x86_64")
+            .endpoints(vec![
+                Url::parse("https://github.com/HEYBIRTS/MultiHear").unwrap(),
+            ])
+            .unwrap()
+            .build()
+            .unwrap();
+        let update = updater
+            .restore_update(verified.clone())
+            .unwrap()
+            .expect("newer candidate");
+        let mut installer = std::fs::read(directory.join(format!(
+            "MultiHear_{}_x64-setup.exe",
+            env!("CARGO_PKG_VERSION")
+        )))
+        .unwrap();
+        assert_eq!(verified["size"].as_u64(), Some(installer.len() as u64));
+        update
+            .verify(&installer)
+            .expect("production signed installer");
+        installer[0] ^= 1;
+        assert!(update.verify(&installer).is_err());
+        installer[0] ^= 1;
+        let mut substituted = verified;
+        substituted["version"] = serde_json::json!("999.0.0");
+        assert!(
+            updater
+                .restore_update(substituted)
+                .unwrap()
+                .expect("substituted candidate")
+                .verify(&installer)
+                .is_err()
+        );
+        let mut changed_manifest = manifest;
+        changed_manifest[0] ^= 1;
+        assert!(verify_manifest(&changed_manifest, &signature, key).is_err());
+    }
 
     // Public signed test vector from tauri-plugin-updater 2.14.1, offline_tests.
     const KEY: &str = "untrusted comment: minisign public key: A49EF4746FA6E6D7\nRWTX5qZvdPSepDGWg2bz8n6ArQnBMwgQK1geVosorcbLzcunD+KJ+cYe";
