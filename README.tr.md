@@ -5,13 +5,13 @@
 
 <p align="center"><strong>Birden fazla cihaz. Tek kulaklık.</strong></p>
 <p align="center">
-  <a href="https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.2/MultiHear.Setup.exe"><strong>Windows için indir</strong></a> ·
+  <a href="https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.3/MultiHear.Setup.exe"><strong>Windows için indir</strong></a> ·
   <a href="https://heybirts.github.io/MultiHear/tr/"><strong>Resmî web sitesi</strong></a> ·
   <a href="https://github.com/HEYBIRTS/MultiHear/releases">Tüm sürümler</a> ·
   <a href="README.md">English</a>
 </p>
 
-<p align="center"><a href="https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.2/MultiHear.Setup.exe"><img src="https://img.shields.io/badge/Windows%20için%20indir-Windows%20x64-40569a?style=for-the-badge" alt="Windows için indir"></a> <a href="https://heybirts.github.io/MultiHear/tr/"><img src="https://img.shields.io/badge/Resmî%20web%20sitesi-MultiHear-40569a?style=for-the-badge" alt="Resmî web sitesi"></a></p>
+<p align="center"><a href="https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.3/MultiHear.Setup.exe"><img src="https://img.shields.io/badge/Windows%20için%20indir-Windows%20x64-40569a?style=for-the-badge" alt="Windows için indir"></a> <a href="https://heybirts.github.io/MultiHear/tr/"><img src="https://img.shields.io/badge/Resmî%20web%20sitesi-MultiHear-40569a?style=for-the-badge" alt="Resmî web sitesi"></a></p>
 
 <p align="center">
   <a href="https://github.com/HEYBIRTS/MultiHear/releases"><img src="https://img.shields.io/github/v/release/HEYBIRTS/MultiHear?include_prereleases&filter=v%2A&sort=semver&color=40569a&labelColor=242936" alt="Yayımlanan sürüm"></a>
@@ -41,7 +41,7 @@ Görseller [geliştirme derlemesini](docs/release-notes/0.2.0-beta.2.md) göster
 
 ## Başlangıç
 
-1. Resmî [v0.1.0 Windows beta sürümünden](https://github.com/HEYBIRTS/MultiHear/releases/tag/v0.2.0-beta.2) **MultiHear Setup.exe** dosyasını indirip çalıştırın. [Taşınabilir EXE](https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.2/MultiHear.Portable.exe) ve [geleneksel NSIS yükleyicisi](https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.2/MultiHear_0.2.0-beta.2_x64-setup.exe) de sunulur.
+1. Resmî [v0.1.0 Windows beta sürümünden](https://github.com/HEYBIRTS/MultiHear/releases/tag/v0.2.0-beta.3) **MultiHear Setup.exe** dosyasını indirip çalıştırın. [Taşınabilir EXE](https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.3/MultiHear.Portable.exe) ve [geleneksel NSIS yükleyicisi](https://github.com/HEYBIRTS/MultiHear/releases/download/v0.2.0-beta.3/MultiHear_0.2.0-beta.3_x64-setup.exe) de sunulur.
 2. **Windows Ayarları → Bluetooth ve cihazlar** üzerinden telefonunuzu eşleştirin. MultiHear’ı açın ve telefonun yanındaki **Bağlan** düğmesini seçin.
 3. Telefonda medya oynatın. Gerekirse telefonun ses çıkışı olarak bilgisayarı seçin. Bilgisayar sesini aynı Windows çıkışından oynatın.
 
