@@ -1,6 +1,8 @@
 name: Prepare signed Windows release
 
 on:
+  push:
+    tags: ["v*"]
   workflow_dispatch:
     inputs:
       channel:
@@ -14,11 +16,16 @@ permissions:
 
 jobs:
   package:
-    if: github.repository == 'HEYBIRTS/MultiHear'
+    if: github.repository == 'HEYBIRTS/MultiHear' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: windows-2025
     environment: release-signing
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require a reviewed main commit
+        run: git merge-base --is-ancestor HEAD origin/main
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -26,20 +33,78 @@ jobs:
           cache-dependency-path: apps/desktop/package-lock.json
       - name: Install release Rust toolchain
         run: |
-          rustup toolchain install 1.100.1 --profile minimal
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           rustup default 1.100.1
       - name: Install frontend dependencies
         run: npm ci --prefix apps/desktop
+      - name: Validate tag and run release gates
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          node scripts/check-release.mjs
+          $version = (Get-Content apps/desktop/package.json -Raw | ConvertFrom-Json).version
+          $channel = if ($version.Contains('-')) { 'beta' } else { 'stable' }
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -cne "v$version") { throw 'Tag mismatch' }
+          if ($env:INPUT_CHANNEL -and $env:INPUT_CHANNEL -cne $channel) { throw 'Channel mismatch' }
+          "RELEASE_CHANNEL=$channel" >> $env:GITHUB_ENV
+          cargo fmt --all --check
+          cargo clippy --locked --workspace --all-targets -- -D warnings
+          cargo test --locked --workspace
+          npm --prefix apps/desktop run check
+          npm ci --prefix website
+          npm --prefix website run check
+          npm --prefix website run format:check
+          npm --prefix website run build
+        env:
+          INPUT_CHANNEL: ${{ inputs.channel }}
       - name: Build signed update artifacts
         env:
           MULTIHEAR_UPDATE_PUBKEY: ${{ vars.MULTIHEAR_UPDATE_PUBKEY }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-          MULTIHEAR_RELEASE_CHANNEL: ${{ inputs.channel }}
+          MULTIHEAR_RELEASE_CHANNEL: ${{ env.RELEASE_CHANNEL }}
         run: ./scripts/prepare-signed-release.ps1
+      - name: Verify package, version and tamper rejection
+        shell: pwsh
+        run: |
+          $env:MULTIHEAR_VERIFY_RELEASE_DIR = (Resolve-Path target/signed-release).Path
+          cargo test --locked -p multihear-desktop local_candidate_signatures_match -- --ignored
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          foreach ($line in Get-Content target/signed-release/SHA256SUMS.txt) {
+            $hash, $name = $line -split '  ', 2
+            if ((Get-FileHash (Join-Path target/signed-release $name)).Hash -ne $hash) { throw 'Digest mismatch' }
+          }
       - uses: actions/upload-artifact@v7
         with:
-          name: MultiHear-windows-x64-${{ inputs.channel }}
+          name: MultiHear-windows-x64
           path: target/signed-release/
           if-no-files-found: error
+
+  draft:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: MultiHear-windows-x64
+          path: artifacts
+      - name: Create a draft for owner review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./apps/desktop/package.json').version")
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Keeping the existing release intact"
+            exit 0
+          fi
+          flags=()
+          if [[ "$version" == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft "${flags[@]}" --title "MultiHear $version" --notes-file "docs/release-notes/$version.md" artifacts/*.exe artifacts/*.exe.sig artifacts/latest.json artifacts/latest.json.sig artifacts/SHA256SUMS.txt

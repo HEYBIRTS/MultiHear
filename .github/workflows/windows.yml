@@ -2,6 +2,7 @@ name: Windows x64
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -23,6 +24,8 @@ jobs:
           rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           rustup default 1.100.1
+      - name: Check brand and version consistency
+        run: node scripts/check-release.mjs
       - name: Check Rust
         run: |
           cargo fmt --all -- --check
