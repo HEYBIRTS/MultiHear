@@ -251,5 +251,6 @@
   "microphoneStop": "Stop test",
   "microphoneMute": "Mute test meter",
   "microphoneUnmute": "Unmute test meter",
-  "microphoneFailed": "Microphone test failed. Check availability and Windows microphone permissions."
+  "microphoneFailed": "Microphone test failed. Check availability and Windows microphone permissions.",
+  "disconnectAndInstall": "Disconnect sources and install"
 }

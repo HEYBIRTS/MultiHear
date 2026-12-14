@@ -251,5 +251,6 @@
   "microphoneStop": "Testi durdur",
   "microphoneMute": "Test göstergesini sustur",
   "microphoneUnmute": "Test göstergesini aç",
-  "microphoneFailed": "Mikrofon testi başarısız. Aygıtı ve Windows mikrofon izinlerini denetleyin."
+  "microphoneFailed": "Mikrofon testi başarısız. Aygıtı ve Windows mikrofon izinlerini denetleyin.",
+  "disconnectAndInstall": "Bağlantıları kes ve yükle"
 }

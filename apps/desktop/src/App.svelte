@@ -395,7 +395,7 @@
   async function requestUpdate(action: 'check' | 'download' | 'install') {
     if (!desktop) return;
     try {
-      const next = await (action === 'check' ? checkUpdate(true) : action === 'download' ? downloadUpdate() : installUpdate());
+      const next = await (action === 'check' ? checkUpdate(true) : action === 'download' ? downloadUpdate() : installUpdate(release.stage === 'updateAudioBusy'));
       if (next.channel !== preferences.updateChannel) return;
       release = next;
       if (action === 'check' && release.stage === 'updateAvailable' && shown && !intro) updateReview = true;

@@ -63,7 +63,7 @@ export const updateStatus = () => invoke<UpdateView>('update_status');
 export const checkUpdate = (manual: boolean) => invoke<UpdateView>('check_update', { manual });
 export const downloadUpdate = () => invoke<UpdateView>('download_update');
 export const cancelUpdate = () => invoke<void>('cancel_update');
-export const installUpdate = () => invoke<UpdateView>('install_update');
+export const installUpdate = (disconnectSources = false) => invoke<UpdateView>('install_update', { disconnectSources });
 export const openUpdateRepository = () => invoke<void>('open_update_repository');
 export const takeUpdateIntent = () => invoke<boolean>('take_update_intent');
 

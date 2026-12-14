@@ -520,7 +520,10 @@ pub fn cancel_update(state: State<'_, Updates>) {
 }
 
 #[tauri::command]
-pub async fn install_update(app: AppHandle) -> Result<UpdateView, &'static str> {
+pub async fn install_update(
+    app: AppHandle,
+    disconnect_sources: Option<bool>,
+) -> Result<UpdateView, &'static str> {
     let state = app.state::<Updates>();
     let _operation = state.operation.try_lock().map_err(|_| "updateBusy")?;
     if !installed() {
@@ -540,7 +543,16 @@ pub async fn install_update(app: AppHandle) -> Result<UpdateView, &'static str> 
         )
     };
     crate::agent::pause_for_update(true);
-    if let Err(error) = crate::agent::send(Request::ShutdownIfIdle, false).await {
+    if let Err(error) = crate::agent::send(
+        if disconnect_sources == Some(true) {
+            Request::Shutdown
+        } else {
+            Request::ShutdownIfIdle
+        },
+        false,
+    )
+    .await
+    {
         crate::agent::pause_for_update(false);
         if let Some(candidate) = locked(&state.session).1.as_mut() {
             candidate.bytes = Some(bytes);

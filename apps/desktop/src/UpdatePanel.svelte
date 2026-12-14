@@ -90,7 +90,7 @@
     {:else if !update.portable && update.release && !busy && update.stage !== 'updateSkipped'}
       {#if !ready}<button class="action" type="button" onclick={() => skip(update.release?.version ?? '')}>{t('skipUpdate')}</button>{/if}
       <button class="action primary" type="button" onclick={() => request(ready ? 'install' : 'download')}>
-        <Download size={15} aria-hidden="true" />{t(ready ? 'installUpdate' : 'downloadUpdate')}
+        <Download size={15} aria-hidden="true" />{t(update.stage === 'updateAudioBusy' ? 'disconnectAndInstall' : ready ? 'installUpdate' : 'downloadUpdate')}
       </button>
     {/if}
   </footer>
